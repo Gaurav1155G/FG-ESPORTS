@@ -3,210 +3,181 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b0a">
-<title>FG ESPORTS | Under Maintenance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080b09">
+<title>FG ESPORTS - Under Management</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html,body{
+ width:100%;
+ min-height:100%;
+ overflow-x:hidden;
+}
 
 body{
  font-family:Arial,sans-serif;
- background:#080b0a;
+ background:#080b09;
  color:#fff;
- min-height:100vh;
 }
 
 .navbar{
- height:75px;
- padding:0 7%;
+ height:65px;
+ padding:0 18px;
  display:flex;
  align-items:center;
  justify-content:space-between;
- border-bottom:1px solid #202a23;
- background:#0b100d;
+ background:#0d130f;
+ border-bottom:1px solid #253329;
 }
 
-.brand{
- font-size:23px;
+.logo{
+ font-size:20px;
  font-weight:900;
  letter-spacing:1px;
 }
-.brand span{color:#9aff69}
 
-.nav-status{
- color:#a3ff7a;
- font-size:11px;
- letter-spacing:1px;
- border:1px solid #35583b;
- padding:10px 16px;
+.logo span{color:#9aff69}
+
+.nav-label{
+ font-size:9px;
+ color:#9aff69;
+ border:1px solid #35563a;
+ padding:8px 10px;
  border-radius:30px;
- background:#142119;
 }
 
 main{
- width:100%;
- min-height:calc(100vh - 75px);
+ min-height:calc(100svh - 115px);
+ padding:35px 20px 30px;
  display:flex;
- align-items:center;
+ flex-direction:column;
  justify-content:center;
- padding:65px 7%;
- background:
- radial-gradient(ellipse at 50% 45%,#14251a 0%,#080b0a 65%);
+ background:radial-gradient(circle at 50% 30%,#172b1c,#080b09 70%);
 }
 
 .content{
  width:100%;
- max-width:1100px;
- display:grid;
- grid-template-columns:1.1fr .9fr;
- align-items:center;
- gap:65px;
+ max-width:500px;
+ margin:auto;
 }
 
-.eyebrow{
+.top-label{
  color:#9aff69;
- font-size:12px;
+ font-size:10px;
  font-weight:bold;
- letter-spacing:4px;
- margin-bottom:25px;
+ letter-spacing:3px;
+ margin-bottom:20px;
 }
 
 h1{
- font-size:clamp(42px,6vw,76px);
- line-height:1.04;
+ font-size:clamp(39px,11vw,53px);
+ line-height:1.08;
  font-weight:900;
- letter-spacing:-2px;
- margin-bottom:25px;
+ letter-spacing:-1.5px;
+ margin-bottom:20px;
 }
 
 h1 span{color:#9aff69}
 
 .description{
- max-width:510px;
- color:#a2aaa3;
- font-size:15px;
- line-height:1.9;
+ color:#a0aaa2;
+ font-size:13px;
+ line-height:1.85;
 }
 
 .status{
- display:inline-flex;
+ display:flex;
  align-items:center;
  gap:10px;
- padding:13px 18px;
- margin-top:32px;
- background:#142319;
- border:1px solid #36563b;
- border-radius:8px;
- color:#a4ff7b;
- font-size:12px;
- letter-spacing:1px;
+ margin-top:25px;
+ padding:14px;
+ background:#142219;
+ border:1px solid #35563b;
+ border-radius:10px;
+ color:#a5ff7b;
+ font-size:11px;
  font-weight:bold;
+ letter-spacing:1px;
 }
 
 .dot{
- width:8px;
  height:8px;
- border-radius:50%;
+ width:8px;
  background:#9aff69;
+ border-radius:50%;
  box-shadow:0 0 12px #9aff69;
  animation:pulse 1.4s infinite;
 }
 
 .visual{
- min-height:390px;
+ width:100%;
+ margin-top:28px;
+ padding:25px 15px;
+ background:#101812;
  border:1px solid #293b2e;
- background:linear-gradient(145deg,#111c14,#0a100c);
- border-radius:24px;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- position:relative;
- overflow:hidden;
- padding:30px;
-}
-
-.visual:before{
- content:"";
- position:absolute;
- width:300px;
- height:300px;
- border:1px solid #8dff6520;
- border-radius:50%;
-}
-
-.visual:after{
- content:"";
- position:absolute;
- width:220px;
- height:220px;
- border:1px solid #8dff6525;
- border-radius:50%;
+ border-radius:17px;
+ text-align:center;
 }
 
 .gear{
- font-size:105px;
+ font-size:65px;
  color:#9aff69;
- filter:drop-shadow(0 0 25px #8dff6540);
- animation:rotate 15s linear infinite;
- z-index:1;
+ filter:drop-shadow(0 0 15px #9aff6540);
+ animation:rotate 12s linear infinite;
 }
 
-.visual-title{
- margin-top:30px;
- color:#fff;
- font-size:16px;
- font-weight:bold;
- letter-spacing:3px;
- z-index:1;
+.visual h3{
+ margin-top:12px;
+ font-size:13px;
+ letter-spacing:2px;
 }
 
-.visual-sub{
- color:#78847a;
- font-size:11px;
- margin-top:10px;
+.visual p{
+ margin-top:8px;
+ color:#758078;
+ font-size:10px;
  letter-spacing:1px;
- z-index:1;
 }
 
-.details{
- margin-top:35px;
+.info{
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
- max-width:500px;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:15px;
 }
 
-.detail{
+.info-card{
+ padding:14px 12px;
  background:#101712;
  border:1px solid #253328;
- padding:17px;
  border-radius:10px;
 }
 
-.detail small{
+.info-card small{
+ color:#748077;
+ font-size:9px;
  display:block;
- color:#77847a;
- font-size:10px;
- letter-spacing:1px;
  margin-bottom:8px;
 }
 
-.detail strong{
- color:#e9f5e9;
- font-size:13px;
+.info-card strong{
+ font-size:12px;
 }
 
 footer{
+ text-align:center;
+ padding:18px 10px;
  border-top:1px solid #202a23;
  background:#0b100d;
- padding:23px 7%;
- display:flex;
- justify-content:space-between;
- gap:15px;
- color:#69756c;
- font-size:11px;
+ color:#748077;
+ font-size:9px;
+ line-height:1.8;
 }
 
 footer span{color:#9aff69}
@@ -218,75 +189,62 @@ footer span{color:#9aff69}
 @keyframes pulse{
  50%{opacity:.3}
 }
-
-@media(max-width:750px){
- .navbar{padding:0 20px;height:65px}
- .brand{font-size:19px}
- main{padding:45px 22px}
- .content{grid-template-columns:1fr;gap:35px}
- h1{font-size:48px}
- .visual{min-height:260px}
- .gear{font-size:75px}
- footer{padding:22px;flex-direction:column;text-align:center}
-}
 </style>
 </head>
 
 <body>
 
 <header class="navbar">
- <div class="brand">FG <span>ESPORTS</span></div>
- <div class="nav-status">● SYSTEM STATUS</div>
+ <div class="logo">FG <span>ESPORTS</span></div>
+ <div class="nav-label">● OFFICIAL PLATFORM</div>
 </header>
 
 <main>
  <div class="content">
 
-  <section>
-   <div class="eyebrow">OFFICIAL PLATFORM NOTICE</div>
+  <div class="top-label">PLATFORM NOTICE / 001</div>
 
-   <h1>UNDER<br><span>MAINTENANCE</span></h1>
+  <h1>UNDER<br><span>MANAGEMENT</span></h1>
 
-   <p class="description">
-    FG ESPORTS is currently undergoing platform
-    maintenance and management updates.
-    Our team is working to improve platform
-    performance, stability and your overall
-    esports experience.
-    <br><br>
-    We appreciate your patience and support.
-    We'll be back soon with an improved platform.
-   </p>
+  <p class="description">
+   FG ESPORTS is currently undergoing
+   scheduled maintenance and platform
+   management updates.
+   <br><br>
+   We are improving our systems to deliver
+   a smoother, faster and better esports
+   experience. Our platform will return soon.
+  </p>
 
-   <div class="status">
-    <span class="dot"></span>
-    UNDER MANAGEMENT
-   </div>
+  <div class="status">
+   <span class="dot"></span>
+   MAINTENANCE IN PROGRESS
+  </div>
 
-   <div class="details">
-    <div class="detail">
-     <small>PLATFORM</small>
-     <strong>FG ESPORTS</strong>
-    </div>
-    <div class="detail">
-     <small>CURRENT STATUS</small>
-     <strong>Maintenance</strong>
-    </div>
-   </div>
-  </section>
-
-  <section class="visual">
+  <div class="visual">
    <div class="gear">⚙</div>
-   <div class="visual-title">SYSTEM UPGRADE</div>
-   <div class="visual-sub">UPGRADING THE EXPERIENCE</div>
-  </section>
+   <h3>SYSTEM UPGRADE</h3>
+   <p>BETTER PERFORMANCE. BETTER EXPERIENCE.</p>
+  </div>
+
+  <div class="info">
+   <div class="info-card">
+    <small>PLATFORM</small>
+    <strong>FG ESPORTS</strong>
+   </div>
+
+   <div class="info-card">
+    <small>SYSTEM STATUS</small>
+    <strong>Under Management</strong>
+   </div>
+  </div>
 
  </div>
 </main>
 
 <footer>
- <div>© 2026 <span>FG ESPORTS</span>. ALL RIGHTS RESERVED.</div>
- <div>POWERED BY FG ESPORTS MANAGEMENT</div>
+ © 2026 <span>FG ESPORTS</span>. ALL RIGHTS RESERVED.
+ <br>THANK YOU FOR YOUR PATIENCE.
 </footer>
 
 </body>
