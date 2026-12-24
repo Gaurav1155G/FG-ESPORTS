@@ -1,251 +1,3239 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="glacier">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080b09">
-<title>FG ESPORTS - Under Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#030a16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>FG ESPORTS • Glacier Edition</title>
+<link rel="icon" type="image/jpeg" href="https://fgesports.carrd.co/assets/images/image01.jpg?v=a89cf1d0">
+<link rel="apple-touch-icon" href="https://fgesports.carrd.co/assets/images/image01.jpg?v=a89cf1d0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
+/* =========================================================
+   GLACIER DESIGN SYSTEM — FROSTED ARCTIC GLASSMORPHISM
+   ========================================================= */
+:root,
+html[data-theme="glacier"] {
+  --outer-bg: #01050c;
+  --app-bg: #040d1b;
+  --aurora-1: rgba(56, 189, 248, 0.22);
+  --aurora-2: rgba(14, 165, 233, 0.16);
+  --aurora-3: rgba(103, 232, 249, 0.12);
+  --glass-bg: rgba(11, 27, 48, 0.62);
+  --glass-bg-strong: rgba(14, 34, 60, 0.82);
+  --glass-input: rgba(5, 16, 32, 0.72);
+  --glass-border: rgba(186, 230, 253, 0.18);
+  --glass-border-strong: rgba(125, 211, 252, 0.34);
+  --glass-shine: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  --primary: #38bdf8;
+  --primary-deep: #0284c7;
+  --primary-glow: rgba(56, 189, 248, 0.42);
+  --ice-white: #f0f9ff;
+  --accent: #22d3ee;
+  --accent-warm: #f97316;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.15);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.15);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.16);
+  --text-main: #f0f9ff;
+  --text-sub: #bae6fd;
+  --text-dim: #64748b;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-ice: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 24px;
+  --radius-input: 16px;
+  --radius-btn: 16px;
 }
 
-html,body{
- width:100%;
- min-height:100%;
- overflow-x:hidden;
+/* ARCTIC CRYSTAL (LIGHT FROST) THEME */
+html[data-theme="frost"] {
+  --outer-bg: #dbeafe;
+  --app-bg: #eef7ff;
+  --aurora-1: rgba(56, 189, 248, 0.25);
+  --aurora-2: rgba(125, 211, 252, 0.28);
+  --aurora-3: rgba(186, 230, 253, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-input: rgba(240, 249, 255, 0.9);
+  --glass-border: rgba(2, 132, 199, 0.18);
+  --glass-border-strong: rgba(2, 132, 199, 0.32);
+  --glass-shine: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --primary: #0284c7;
+  --primary-deep: #0369a1;
+  --primary-glow: rgba(2, 132, 199, 0.28);
+  --accent: #0891b2;
+  --text-main: #0c2340;
+  --text-sub: #335c81;
+  --text-dim: #64748b;
 }
 
-body{
- font-family:Arial,sans-serif;
- background:#080b09;
- color:#fff;
+/* AURORA CYBER THEME */
+html[data-theme="aurora"] {
+  --outer-bg: #03010d;
+  --app-bg: #07031c;
+  --aurora-1: rgba(168, 85, 247, 0.24);
+  --aurora-2: rgba(56, 189, 248, 0.2);
+  --aurora-3: rgba(236, 72, 153, 0.14);
+  --glass-bg: rgba(20, 11, 44, 0.66);
+  --glass-bg-strong: rgba(26, 14, 56, 0.86);
+  --glass-input: rgba(12, 6, 30, 0.78);
+  --glass-border: rgba(196, 181, 253, 0.2);
+  --glass-border-strong: rgba(167, 139, 250, 0.36);
+  --primary: #a78bfa;
+  --primary-deep: #7c3aed;
+  --primary-glow: rgba(167, 139, 250, 0.42);
+  --accent: #38bdf8;
+  --text-main: #f5f3ff;
+  --text-sub: #c4b5fd;
+  --text-dim: #6d6491;
 }
 
-.navbar{
- height:65px;
- padding:0 18px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#0d130f;
- border-bottom:1px solid #253329;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.logo{
- font-size:20px;
- font-weight:900;
- letter-spacing:1px;
+html, body {
+  background-color: var(--outer-bg);
+  color: var(--text-main);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.logo span{color:#9aff69}
+body.modal-open { overflow: hidden; }
 
-.nav-label{
- font-size:9px;
- color:#9aff69;
- border:1px solid #35563a;
- padding:8px 10px;
- border-radius:30px;
+body.login-locked,
+html.login-locked {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  overscroll-behavior: none !important;
 }
 
-main{
- min-height:calc(100svh - 115px);
- padding:35px 20px 30px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- background:radial-gradient(circle at 50% 30%,#172b1c,#080b09 70%);
+body.login-locked .app-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
 }
 
-.content{
- width:100%;
- max-width:500px;
- margin:auto;
+body.login-locked .app-content.auth-centered {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding-top: calc(118px + var(--safe-top));
+  padding-bottom: calc(16px + var(--safe-bottom));
+  justify-content: center;
+  gap: 12px;
 }
 
-.top-label{
- color:#9aff69;
- font-size:10px;
- font-weight:bold;
- letter-spacing:3px;
- margin-bottom:20px;
+/* REDUCED MOTION & COMPACT */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
 
-h1{
- font-size:clamp(39px,11vw,53px);
- line-height:1.08;
- font-weight:900;
- letter-spacing:-1.5px;
- margin-bottom:20px;
+html[data-compact="true"] .glass-card { padding: 14px 13px; border-radius: 18px; }
+html[data-compact="true"] .field { margin-bottom: 9px; }
+html[data-compact="true"] input[type="text"],
+html[data-compact="true"] input[type="tel"],
+html[data-compact="true"] select { height: 40px; }
+
+/* =========================================================
+   APP SHELL WITH ANIMATED ARCTIC AURORA BACKDROP
+   ========================================================= */
+.app-shell {
+  max-width: 480px;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at 12% 8%, var(--aurora-1) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, var(--aurora-2) 0%, transparent 42%),
+    radial-gradient(circle at 50% 90%, var(--aurora-3) 0%, transparent 50%),
+    var(--app-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.55);
+  border-left: 1px solid var(--glass-border);
+  border-right: 1px solid var(--glass-border);
+  overflow-x: hidden;
 }
 
-h1 span{color:#9aff69}
-
-.description{
- color:#a0aaa2;
- font-size:13px;
- line-height:1.85;
+/* Subtle Glacier Diagonal Frost Lines */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  background-image:
+    linear-gradient(125deg, rgba(186, 230, 253, 0.04) 0%, transparent 38%),
+    radial-gradient(rgba(186, 230, 253, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.status{
- display:flex;
- align-items:center;
- gap:10px;
- margin-top:25px;
- padding:14px;
- background:#142219;
- border:1px solid #35563b;
- border-radius:10px;
- color:#a5ff7b;
- font-size:11px;
- font-weight:bold;
- letter-spacing:1px;
+/* ANIMATIONS */
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.dot{
- height:8px;
- width:8px;
- background:#9aff69;
- border-radius:50%;
- box-shadow:0 0 12px #9aff69;
- animation:pulse 1.4s infinite;
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.visual{
- width:100%;
- margin-top:28px;
- padding:25px 15px;
- background:#101812;
- border:1px solid #293b2e;
- border-radius:17px;
- text-align:center;
+@keyframes pulseIce {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--green); }
+  50% { opacity: 0.4; box-shadow: 0 0 3px var(--green); }
 }
 
-.gear{
- font-size:65px;
- color:#9aff69;
- filter:drop-shadow(0 0 15px #9aff6540);
- animation:rotate 12s linear infinite;
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
 }
 
-.visual h3{
- margin-top:12px;
- font-size:13px;
- letter-spacing:2px;
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.shake { animation: shake 0.35s ease; }
+.spin-icon { animation: spin 0.8s linear infinite; }
+
+/* TOAST */
+.app-toast {
+  position: fixed;
+  top: calc(14px + var(--safe-top));
+  left: 50%;
+  transform: translate(-50%, -150%);
+  z-index: 300;
+  max-width: 430px;
+  width: calc(100% - 28px);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), var(--glass-shine);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: transform 0.32s var(--ease-ice), opacity 0.24s ease;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.visual p{
- margin-top:8px;
- color:#758078;
- font-size:10px;
- letter-spacing:1px;
+.app-toast.show { transform: translate(-50%, 0); opacity: 1; }
+.app-toast.success { border-color: rgba(52, 211, 153, 0.65); }
+.app-toast.warn { border-color: rgba(251, 191, 36, 0.65); }
+.app-toast.error { border-color: rgba(248, 113, 113, 0.65); }
+
+/* =========================================================
+   FLOATING GLACIER HEADER
+   ========================================================= */
+.app-fixed-header {
+  position: fixed;
+  top: calc(10px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 456px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.info{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-top:15px;
+.app-topbar {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), var(--glass-shine);
+  border-radius: 22px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.info-card{
- padding:14px 12px;
- background:#101712;
- border:1px solid #253328;
- border-radius:10px;
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
-.info-card small{
- color:#748077;
- font-size:9px;
- display:block;
- margin-bottom:8px;
+.app-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  padding: 2px;
+  background: linear-gradient(135deg, #38bdf8, #e0f2fe, #0284c7);
+  box-shadow: 0 4px 16px var(--primary-glow);
+  flex-shrink: 0;
 }
 
-.info-card strong{
- font-size:12px;
+.app-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
 }
 
-footer{
- text-align:center;
- padding:18px 10px;
- border-top:1px solid #202a23;
- background:#0b100d;
- color:#748077;
- font-size:9px;
- line-height:1.8;
+.app-title-group h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.15;
 }
 
-footer span{color:#9aff69}
-
-@keyframes rotate{
- to{transform:rotate(360deg)}
+.verified-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #fff;
+  font-size: 9.5px;
+  box-shadow: 0 0 10px var(--primary-glow);
 }
 
-@keyframes pulse{
- 50%{opacity:.3}
+.app-subtitle {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  opacity: 0.85;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.lang-pill-btn {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-main);
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+
+.lang-pill-btn:active { transform: scale(0.94); }
+.lang-pill-btn:hover { background: rgba(56, 189, 248, 0.24); }
+
+/* GLACIER CONTACT RIBBON (PILL) */
+.app-live-ribbon {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 7px 10px 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ribbon-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-main);
+  font-weight: 600;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.25;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  animation: pulseIce 1.6s infinite;
+}
+
+.ribbon-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ribbon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease;
+}
+
+.ribbon-btn:active { transform: scale(0.94); }
+
+.ribbon-btn-call {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--primary);
+}
+
+.ribbon-btn-wa {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--green);
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   ========================================================= */
+.app-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: calc(130px + var(--safe-top)) 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-content.is-logged-in {
+  padding-top: calc(84px + var(--safe-top));
+  padding-bottom: calc(102px + var(--safe-bottom));
+}
+
+.app-content.auth-centered { justify-content: center; }
+
+/* FROSTED GLASS CARD */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-card);
+  padding: 18px 16px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28), var(--glass-shine);
+  animation: floatUp 0.28s var(--ease-ice);
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+
+.ice-pill {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: var(--text-sub);
+  opacity: 0.85;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* ANNOUNCEMENT CARD */
+.announcement-card {
+  display: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26), var(--glass-shine);
+  animation: floatUp 0.26s var(--ease-ice);
+  flex-shrink: 1;
+}
+
+.announcement-card.active { display: block; }
+
+.announcement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.announcement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.announcement-poster-wrap {
+  display: none;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+.announcement-poster-wrap.active { display: block; }
+.announcement-poster-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 23vh;
+  object-fit: cover;
+  display: block;
+}
+
+.btn.announcement-link-btn {
+  display: none;
+  margin-top: 9px;
+  min-height: 38px;
+  font-size: 12px;
+  border-radius: 12px;
+}
+.btn.announcement-link-btn.active { display: inline-flex; }
+
+/* LOGIN GATE HERO */
+#loginCard.login-compact {
+  padding: 12px 13px;
+  border-radius: 18px;
+}
+#loginCard.login-compact .hero-banner {
+  padding: 9px 11px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+#loginCard.login-compact .hero-crystal-icon {
+  display: none;
+}
+#loginCard.login-compact .hero-badge {
+  font-size: 8.5px;
+  padding: 2px 8px;
+  margin-bottom: 5px;
+}
+#loginCard.login-compact .hero-banner h2 {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+#loginCard.login-compact .hero-banner p {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+#loginCard.login-compact .field {
+  margin-bottom: 9px;
+}
+#loginCard.login-compact label {
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+#loginCard.login-compact .code-input-wrap input {
+  height: 42px;
+  font-size: 12.5px;
+  padding-left: 40px;
+}
+#loginCard.login-compact .btn {
+  min-height: 42px;
+  font-size: 12px;
+  border-radius: 13px;
+}
+#loginCard.login-compact .info-note {
+  display: none;
+}
+
+.hero-banner {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.08));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.hero-crystal-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(255, 255, 255, 0.14));
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 8px 20px var(--primary-glow);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  color: var(--primary);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: 0.6px;
+}
+
+.hero-banner h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.hero-banner p {
+  font-size: 12px;
+  color: var(--text-sub);
+  opacity: 0.9;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   GLACIER INPUTS & FORM CONTROLS
+   ========================================================= */
+.field { margin-bottom: 13px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+label .req { color: var(--red); }
+label .opt { color: var(--text-dim); font-weight: 500; font-size: 10px; }
+
+input[type="text"],
+input[type="tel"],
+select {
+  width: 100%;
+  height: 46px;
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-input);
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+html:not([data-theme="frost"]) input,
+html:not([data-theme="frost"]) select { color-scheme: dark; }
+
+select option { background: #07162a; color: #f0f9ff; }
+html[data-theme="frost"] select option { background: #ffffff; color: #0c2340; }
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+input.input-error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25);
+}
+
+input::placeholder { color: var(--text-dim); }
+
+.code-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.code-input-wrap input {
+  padding-left: 46px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  height: 50px;
+  font-size: 14px;
+}
+
+.code-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* STEP INDICATOR BAR (NEW FOR GLACIER UI) */
+.step-bar {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.step-chip {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-dim);
+  transition: all 0.2s ease;
+}
+
+.step-chip.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+}
+
+.step-chip.done {
+  background: var(--green-bg);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--green);
+}
+
+/* ALERTS & INFO NOTES */
+.login-alert {
+  display: none;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+.login-alert.error { display: block; background: var(--red-bg); border: 1px solid rgba(248, 113, 113, 0.45); color: var(--red); }
+.login-alert.success { display: block; background: var(--green-bg); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green); }
+.login-alert.loading { display: block; background: var(--amber-bg); border: 1px solid rgba(251, 191, 36, 0.45); color: var(--amber); }
+
+.info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  opacity: 0.9;
+  line-height: 1.45;
+  margin: 13px 0;
+}
+.info-note svg { flex-shrink: 0; color: var(--primary); margin-top: 2px; }
+
+/* =========================================================
+   GLACIER BUTTONS
+   ========================================================= */
+.btn {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(186, 230, 253, 0.35);
+  border-radius: var(--radius-btn);
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.14s ease, opacity 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn:active:not(:disabled) { transform: scale(0.975); }
+.btn:disabled {
+  background: rgba(100, 116, 139, 0.22);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: var(--text-dim);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+  border-color: rgba(167, 243, 208, 0.35);
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-saffron {
+  background: linear-gradient(135deg, #0891b2, #22d3ee);
+  border-color: rgba(165, 243, 252, 0.45);
+  color: #031522;
+  box-shadow: 0 8px 22px rgba(34, 211, 238, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #f43f5e);
+  border-color: rgba(254, 202, 202, 0.35);
+  box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
+}
+
+.btn-ghost {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-main);
+  box-shadow: none;
+  margin-top: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+}
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active { display: block; animation: floatUp 0.24s var(--ease-ice); }
+
+/* VERIFIED & QUOTA STATS STRIP */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-tile {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-tile-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+}
+
+.stat-tile-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saved-receipt-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  font-size: 11.5px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.saved-receipt-bar.active { display: flex; }
+.saved-receipt-btn {
+  background: var(--primary);
+  color: #031326;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.quota-full-banner {
+  display: none;
+  background: var(--red-bg);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: var(--red);
+}
+.quota-full-banner.active { display: block; }
+.quota-full-banner h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 3px; }
+.quota-full-banner p { font-size: 11.5px; color: var(--text-sub); }
+
+/* TOURNAMENT TIER BOX */
+.tier-card {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(14, 165, 233, 0.05));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 18px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.tier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.tier-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+}
+
+.tier-badge {
+  background: rgba(56, 189, 248, 0.22);
+  color: var(--text-main);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.tier-meta {
+  font-size: 11px;
+  color: var(--text-sub);
+  opacity: 0.85;
+  margin-top: 7px;
+  line-height: 1.4;
+}
+
+/* SLOT PICKER WIDGET */
+.slot-widget {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 18px;
+  padding: 13px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+
+.slot-widget:active { transform: scale(0.985); }
+.slot-widget.has-slot {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: var(--accent);
+}
+
+.slot-widget-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  margin-bottom: 2px;
+}
+
+.slot-widget-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.slot-widget.has-slot .slot-widget-val { color: var(--accent); }
+
+.slot-widget-sub { font-size: 10.5px; color: var(--text-sub); opacity: 0.75; margin-top: 2px; }
+
+.slot-widget-pill {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* SECTION SUB-DIVIDER & PLAYERS */
+.sub-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 14px 0 10px;
+}
+.sub-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border);
+}
+
+.players { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+.players.mode-solo { grid-template-columns: 1fr; }
+.player { position: relative; }
+.player input { padding-left: 42px; }
+.player b {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 30px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.sub-toggle-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--glass-border-strong);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.sub-player-wrap { display: none; margin-bottom: 12px; }
+.sub-player-wrap.active { display: block; animation: floatUp 0.2s ease; }
+
+/* PAYMENT SCREEN */
+.payment-box {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 20px;
+  padding: 16px 14px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.payment-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; color: var(--text-main); margin-bottom: 3px; }
+.payment-box p { font-size: 11.5px; color: var(--text-sub); opacity: 0.85; }
+
+.challan-tier-tag {
+  display: inline-block;
+  margin-top: 8px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.qr-frame {
+  display: inline-block;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 20px;
+  margin: 13px 0 8px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 12px 28px rgba(34, 211, 238, 0.25);
+  cursor: zoom-in;
+}
+.qr-frame img { display: block; width: 185px; height: 185px; object-fit: contain; }
+
+.qr-sync-status { font-size: 10.5px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+
+.qr-upi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.qr-actions-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.qr-mini-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.warning-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--amber-bg);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--amber);
+  text-align: left;
+  line-height: 1.45;
+}
+
+.payment-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--green-bg);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  padding: 12px;
+  border-radius: 16px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+.payment-check input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; accent-color: var(--green); margin-top: 2px; }
+.payment-check strong { display: block; font-size: 12px; color: var(--green); margin-bottom: 2px; }
+.payment-check small { display: block; font-size: 11px; color: var(--text-sub); line-height: 1.4; }
+
+.status-pill-bar {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-bg);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-bottom: 13px;
+}
+.status-pill-bar.ready { color: var(--green); background: var(--green-bg); border-color: rgba(52, 211, 153, 0.4); }
+
+/* SUMMARY LIST */
+.summary-list {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 12px;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row span:first-child { color: var(--text-sub); opacity: 0.8; font-weight: 600; }
+.summary-row span:last-child { color: var(--text-main); font-weight: 800; text-align: right; word-break: break-word; }
+
+/* TRACK & SLOT TABLE */
+.track-search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.track-search-row input { flex: 1; }
+.track-search-row .btn { width: auto; padding: 0 20px; }
+
+.track-result-box {
+  display: none;
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 16px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+.track-result-box.active { display: block; }
+.track-result-box.status-allotted { border-color: rgba(52, 211, 153, 0.55); background: var(--green-bg); }
+.track-result-box.status-pending { border-color: rgba(251, 191, 36, 0.55); background: var(--amber-bg); }
+.track-result-box.status-notfound { border-color: rgba(248, 113, 113, 0.55); background: var(--red-bg); }
+.track-result-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.track-result-title { font-size: 14px; font-weight: 800; color: var(--text-main); }
+.track-result-meta { font-size: 11.5px; color: var(--text-sub); line-height: 1.5; }
+
+.slot-filter-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+.slot-filter-bar input { flex: 1; height: 42px; font-size: 12px; }
+.slot-filter-bar select { width: 106px; flex-shrink: 0; height: 42px; font-size: 12px; }
+
+.slot-table-wrap {
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 18px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--glass-input);
+  margin-bottom: 10px;
+}
+.slot-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.slot-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(12px);
+  color: var(--primary);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+.slot-table tbody tr.vacant-row { cursor: pointer; }
+.slot-table tbody tr.vacant-row:hover { background: rgba(56, 189, 248, 0.12); }
+.slot-table td { padding: 10px 12px; border-top: 1px solid var(--glass-border); }
+.slot-id-cell { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--primary); width: 82px; }
+.slot-team-cell { font-weight: 700; color: var(--text-main); }
+.slot-team-cell.empty { color: var(--green); font-weight: 600; }
+
+.badge-status {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.badge-avail { background: var(--green-bg); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+.badge-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.4); }
+.badge-booked { background: var(--red-bg); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.4); }
+
+.slot-message {
+  font-size: 11px;
+  color: var(--text-sub);
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* SETTINGS */
+.settings-group {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 13px;
+}
+.settings-group-header {
+  padding: 9px 13px;
+  background: rgba(56, 189, 248, 0.08);
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--primary);
+}
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.settings-item:last-child { border-bottom: none; }
+.settings-item-clickable {
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+.settings-item-clickable:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+.settings-item-clickable:active {
+  background: rgba(56, 189, 248, 0.18);
+}
+.settings-item-info { flex: 1; min-width: 0; }
+.settings-item-title { font-size: 12.5px; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
+.settings-item-desc { font-size: 10.5px; color: var(--text-sub); opacity: 0.8; line-height: 1.35; }
+.settings-chevron {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* DEVELOPER PROFILE SCREEN */
+.dev-hero {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.07));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 20px;
+  padding: 18px 14px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.dev-avatar {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 10px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8, #22d3ee);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  box-shadow: 0 10px 26px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  border: 2px solid rgba(186, 230, 253, 0.55);
+}
+.dev-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.dev-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(34, 211, 238, 0.18);
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.dev-about-box {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+.dev-about-box strong { color: var(--text-main); }
+
+.theme-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 13px 13px; }
+.theme-choice {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-sub);
+  border-radius: 12px;
+  padding: 9px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.theme-choice.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--primary);
+  color: var(--text-main);
+}
+
+/* MODE SELECTOR (SOLO / DUO / SQUAD) */
+.mode-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.mode-choice {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  color: var(--text-sub);
+  border-radius: 12px;
+  padding: 9px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+.mode-choice.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--primary);
+  color: var(--text-main);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+}
+.player.is-hidden {
+  display: none;
+}
+
+.switch-wrap { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+.switch-wrap input { opacity: 0; width: 0; height: 0; }
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: rgba(100, 116, 139, 0.3);
+  border: 1px solid var(--glass-border);
+  transition: 0.22s;
+  border-radius: 999px;
+}
+.switch-slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background: #fff;
+  transition: 0.22s;
+  border-radius: 50%;
+}
+.switch-wrap input:checked + .switch-slider { background: var(--primary); border-color: var(--primary); }
+.switch-wrap input:checked + .switch-slider::before { transform: translateX(20px); }
+
+.settings-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.mini-action-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 11px 10px;
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+.mini-action-card small { font-size: 10px; color: var(--text-sub); opacity: 0.8; font-weight: 500; }
+
+/* =========================================================
+   FLOATING GLASS DOCK (BOTTOM NAVIGATION)
+   ========================================================= */
+.app-bottom-nav {
+  position: fixed;
+  bottom: calc(12px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 456px;
+  z-index: 50;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 26px;
+  padding: 6px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), var(--glass-shine);
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.app-bottom-nav.visible { display: grid; }
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  opacity: 0.72;
+  border-radius: 20px;
+  padding: 8px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-ice);
+}
+
+.nav-tab svg { width: 18px; height: 18px; }
+.nav-tab.active {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.16));
+  color: var(--text-main);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* =========================================================
+   MODALS & BOTTOM SHEETS
+   ========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 8, 18, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+
+.bottom-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-top: 1px solid var(--glass-border-strong);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 18px calc(24px + var(--safe-bottom));
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.55), var(--glass-shine);
+  animation: sheetUp 0.28s var(--ease-ice);
+}
+
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(186, 230, 253, 0.35);
+  margin: 0 auto 14px;
+}
+
+.bottom-sheet h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--text-main); margin-bottom: 6px; }
+.bottom-sheet p { font-size: 12px; color: var(--text-sub); opacity: 0.9; line-height: 1.5; margin-bottom: 14px; }
+
+.picker-list-wrap {
+  max-height: 330px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass-input);
+  margin-bottom: 14px;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--glass-border);
+  cursor: pointer;
+}
+.picker-item:last-child { border-bottom: none; }
+.picker-item.selected { background: rgba(56, 189, 248, 0.18); border-left: 3px solid var(--primary); }
+.picker-item.disabled { opacity: 0.5; cursor: not-allowed; }
+.picker-item-title { font-size: 13px; font-weight: 800; color: var(--text-main); }
+.picker-item-sub { font-size: 11px; color: var(--text-sub); opacity: 0.8; }
+
+.rules-list { font-size: 12px; color: var(--text-sub); line-height: 1.6; padding-left: 16px; margin-bottom: 14px; }
+.rules-list li { margin-bottom: 6px; }
+
+.pts-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-bottom: 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--glass-input);
+}
+.pts-grid th { background: rgba(56, 189, 248, 0.14); color: var(--primary); padding: 8px 10px; text-align: left; font-size: 10px; text-transform: uppercase; }
+.pts-grid td { padding: 7px 10px; border-top: 1px solid var(--glass-border); color: var(--text-main); font-weight: 600; }
+
+.copy-status { font-size: 11.5px; font-weight: 700; color: var(--green); text-align: center; margin-top: 8px; min-height: 16px; }
+
+/* FULL-SCREEN QR */
+.qr-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(2, 8, 18, 0.96);
+  color: #f0f9ff;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--safe-top) 0 var(--safe-bottom);
+}
+.qr-fullscreen-overlay.active { display: flex; }
+.qr-fs-topbar { padding: 14px 16px; text-align: center; font-size: 12.5px; font-weight: 800; letter-spacing: 0.6px; border-bottom: 1px solid var(--glass-border); }
+.qr-fs-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; }
+.qr-fs-card { background: #fff; padding: 14px; border-radius: 24px; border: 3px solid var(--accent); box-shadow: 0 18px 42px rgba(34, 211, 238, 0.3); }
+.qr-fs-card img { display: block; width: min(80vw, 320px); height: min(80vw, 320px); object-fit: contain; }
+.qr-fs-caption { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--text-sub); text-align: center; }
+.qr-fs-bottombar { padding: 14px 16px; max-width: 480px; width: 100%; margin: 0 auto; }
+
+@media (max-width: 390px) {
+  .players, .field-row, .settings-action-grid, .stats-grid { grid-template-columns: 1fr; }
+  .track-search-row { flex-direction: column; }
+  .track-search-row .btn { width: 100%; }
 }
 </style>
 </head>
 
-<body>
+<body class="login-locked">
 
-<header class="navbar">
- <div class="logo">FG <span>ESPORTS</span></div>
- <div class="nav-label">● OFFICIAL PLATFORM</div>
-</header>
+<!-- GLOBAL TOAST -->
+<div class="app-toast" id="appToast" role="status" aria-live="polite">
+  <span id="appToastIcon">❄</span>
+  <span id="appToastText">Ready</span>
+</div>
 
-<main>
- <div class="content">
+<div class="app-shell">
 
-  <div class="top-label">PLATFORM NOTICE / 001</div>
+  <!-- FLOATING GLACIER HEADER -->
+  <div class="app-fixed-header">
+    <header class="app-topbar">
+      <div class="app-brand">
+        <div class="app-icon-wrap">
+          <img src="https://fgesports.carrd.co/assets/images/image01.jpg?v=a89cf1d0" alt="FG ESPORTS Icon">
+        </div>
+        <div class="app-title-group">
+          <h1>FG ESPORTS <span class="verified-tick">✓</span></h1>
+          <div class="app-subtitle" data-i18n="portalDesc">Glacier Arena • Official App</div>
+        </div>
+      </div>
 
-  <h1>UNDER<br><span>MANAGEMENT</span></h1>
+      <button class="lang-pill-btn" id="openIdpBtn" type="button">🔑 IDP</button>
+    </header>
 
-  <p class="description">
-   FG ESPORTS is currently undergoing
-   scheduled maintenance and platform
-   management updates.
-   <br><br>
-   We are improving our systems to deliver
-   a smoother, faster and better esports
-   experience. Our platform will return soon.
-  </p>
-
-  <div class="status">
-   <span class="dot"></span>
-   MAINTENANCE IN PROGRESS
+    <div class="app-live-ribbon" id="bookingContactRibbon">
+      <div class="ribbon-status">
+        <span class="live-dot"></span>
+        <span id="noticeText">Message on WhatsApp for Booking Code</span>
+      </div>
+      <div class="ribbon-actions">
+        <a class="ribbon-btn ribbon-btn-call" href="tel:+918954115005">📞 Call</a>
+        <a class="ribbon-btn ribbon-btn-wa" href="https://api.whatsapp.com/send?phone=918954115005&text=Hello%20FG%20ESPORTS%2C%20I%20need%20a%20Booking%20Code." target="_blank" rel="noopener noreferrer">💬 Chat</a>
+      </div>
+    </div>
   </div>
 
-  <div class="visual">
-   <div class="gear">⚙</div>
-   <h3>SYSTEM UPGRADE</h3>
-   <p>BETTER PERFORMANCE. BETTER EXPERIENCE.</p>
+  <!-- MAIN CONTENT -->
+  <main class="app-content auth-centered" id="appContent">
+
+    <!-- TRACK STATUS VIEW -->
+    <section class="glass-card" id="trackStatusCard" style="display:none;">
+      <div class="card-header-row">
+        <div class="card-title">🔍 Track Squad Status</div>
+        <span class="ice-pill">LIVE LOOKUP</span>
+      </div>
+      <p class="section-hint">
+        Search your registered <strong>Squad Name</strong> or <strong>Slot Number (e.g. 05)</strong> for instant allotment status.
+      </p>
+      <div class="track-search-row">
+        <input type="text" id="trackQueryInput" placeholder="Squad Name or Slot No. (e.g. 05)">
+        <button type="button" class="btn" id="runTrackSearchBtn">CHECK</button>
+      </div>
+      <div class="track-result-box" id="trackResultBox">
+        <div class="track-result-head">
+          <div class="track-result-title" id="trackResTitle">—</div>
+          <span class="badge-status" id="trackResBadge">—</span>
+        </div>
+        <div class="track-result-meta" id="trackResMeta">—</div>
+      </div>
+      <button type="button" class="btn btn-ghost" id="closeTrackBtn">← Back to Portal</button>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section class="glass-card" id="settingsCard" style="display:none;">
+      <div class="card-header-row">
+        <div class="card-title" data-i18n="settingsTitle">⚙️ App Settings</div>
+        <span class="ice-pill">GLACIER v3.0</span>
+      </div>
+      <p class="section-hint" data-i18n="settingsDesc">
+        Customize your frosted visual theme, live auto-sync, haptics, and saved squad data.
+      </p>
+
+      <div class="settings-group">
+        <div class="settings-group-header">❄️ Visual Theme &amp; Display</div>
+        <div class="theme-pills" id="themeSelectorGroup">
+          <button type="button" class="theme-choice active" data-theme-val="glacier">🧊 Glacier</button>
+          <button type="button" class="theme-choice" data-theme-val="frost">☀️ Ice Frost</button>
+          <button type="button" class="theme-choice" data-theme-val="aurora">🌌 Aurora</button>
+        </div>
+        <div class="settings-item" style="border-top:1px solid var(--glass-border);">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Compact Card Density</div>
+            <div class="settings-item-desc">Tighter spacing for one-handed use</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optCompactMode">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Reduced Motion</div>
+            <div class="settings-item-desc">Disable smooth animations to save battery</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optReducedMotion">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">⚡ Smart Sync &amp; Feedback</div>
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Auto-Sync Slots (30s)</div>
+            <div class="settings-item-desc">Auto-refresh live slot availability</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optAutoSync">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Sound &amp; Haptics</div>
+            <div class="settings-item-desc">Subtle click feedback &amp; vibration</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optSoundHaptics" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Remember Booking Code</div>
+            <div class="settings-item-desc">Stay logged in across restarts</div>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="optRememberCode" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Default Tournament Tier</div>
+          </div>
+          <select id="optDefaultTier" style="width:142px; height:36px; font-size:11px; flex-shrink:0;">
+            <option value="T1 Pro Scrims (Classic Squad)">T1 Pro Scrims</option>
+            <option value="T2 Contender Scrims (Classic Squad)">T2 Contender</option>
+            <option value="Underdog Rising Cup (Open Squad)">Underdog Cup</option>
+            <option value="TDM 4v4 Warehouse Clash">TDM 4v4</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">🛠️ Quick Tools</div>
+        <div style="padding:12px 13px;">
+          <div class="settings-action-grid">
+            <button type="button" class="mini-action-card" id="settingsCopyRosterBtn">
+              <span>📋 Copy Roster</span><small>Copy squad IGNs</small>
+            </button>
+            <button type="button" class="mini-action-card" id="settingsForceSyncBtn">
+              <span>🔄 Force Sync</span><small>Refresh Slots &amp; QR</small>
+            </button>
+            <button type="button" class="mini-action-card" id="settingsClearDraftBtn">
+              <span>🧹 Clear Draft</span><small>Reset form inputs</small>
+            </button>
+            <button type="button" class="mini-action-card" id="settingsResetAllBtn">
+              <span>⚠️ Reset App</span><small>Clear cache &amp; prefs</small>
+            </button>
+          </div>
+          <div style="font-size:11px; color:var(--text-sub); display:flex; justify-content:space-between; padding-top:4px;">
+            <span>Active Session ID:</span>
+            <strong id="settingsAppIdLabel" style="color:var(--primary);">—</strong>
+          </div>
+          <button type="button" class="btn btn-danger" id="logoutBtn" style="display:none; margin-top:12px;">
+            LOGOUT / EXIT SESSION
+          </button>
+        </div>
+      </div>
+
+      <!-- NEW: DEVELOPER OPTION -->
+      <div class="settings-group">
+        <div class="settings-group-header">👨‍💻 Developer &amp; About</div>
+        <div class="settings-item settings-item-clickable" id="openDeveloperBtn" role="button" tabindex="0">
+          <div class="settings-item-info">
+            <div class="settings-item-title">Developer Option</div>
+            <div class="settings-item-desc">Dr. Gaurav • DJ ESPORTS • Web &amp; App Support</div>
+          </div>
+          <span class="settings-chevron">›</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-ghost" id="closeSettingsBtn" style="margin-top:0;">← Back to App</button>
+    </section>
+
+    <!-- NEW: DEVELOPER OPTION SCREEN -->
+    <section class="glass-card" id="developerCard" style="display:none;">
+      <div class="card-header-row">
+        <div class="card-title">👨‍💻 Developer Option</div>
+        <span class="ice-pill">OFFICIAL DEV</span>
+      </div>
+
+      <div class="dev-hero">
+        <div class="dev-avatar">👨‍💻</div>
+        <div class="dev-name">Dr. Gaurav</div>
+        <div class="dev-role-badge">⚡ Founder • DJ ESPORTS</div>
+      </div>
+
+      <div class="dev-about-box">
+        <strong>About Dr. Gaurav:</strong><br>
+        Dr. Gaurav runs <strong>DJ ESPORTS</strong>, an official <strong>BGMI Esports</strong> organization dedicated to hosting competitive tournaments, scrims, and custom esports web &amp; mobile applications. Need a custom web app, Android app, or esports website? Connect directly below!
+      </div>
+
+      <div class="summary-list">
+        <div class="summary-row">
+          <span>Developer Name</span>
+          <span style="color:var(--primary);">Dr. Gaurav</span>
+        </div>
+        <div class="summary-row">
+          <span>Organization</span>
+          <span style="color:var(--accent);">DJ ESPORTS (BGMI Official)</span>
+        </div>
+        <div class="summary-row">
+          <span>Contact Number</span>
+          <span><a href="tel:+919034165729" style="color:var(--green); text-decoration:none; font-weight:800;">9034165729</a></span>
+        </div>
+        <div class="summary-row">
+          <span>Website</span>
+          <span style="color:var(--primary);">djesports.onrender.com</span>
+        </div>
+      </div>
+
+      <a class="btn btn-saffron" href="https://djesports.onrender.com" target="_blank" rel="noopener noreferrer" style="margin-bottom:10px;">
+        🌐 VISIT DJ ESPORTS WEBSITE
+      </a>
+
+      <a class="btn btn-green" href="https://api.whatsapp.com/send?phone=919034165729&text=HELP%20FOR%20WEB%20APP%20AND%20APPS%20WEBSITE" target="_blank" rel="noopener noreferrer">
+        💬 WHATSAPP DR. GAURAV
+      </a>
+
+      <button type="button" class="btn btn-ghost" id="closeDeveloperBtn">← Back to Settings</button>
+    </section>
+
+    <!-- NEW: IDP (ROOM ID & PASSWORD) VIEW -->
+    <section class="glass-card" id="idpCard" style="display:none;">
+      <div class="card-header-row">
+        <div class="card-title">🔑 Room ID &amp; Password</div>
+        <span class="ice-pill">LIVE IDP</span>
+      </div>
+      <p class="section-hint">
+        Enter your official <strong>IDP Code</strong> issued by FG ESPORTS to view the match <strong>Room ID</strong> and <strong>Password</strong>.
+      </p>
+
+      <div class="track-search-row">
+        <input type="text" id="idpCodeInput" placeholder="Enter IDP Code" autocomplete="off">
+        <button type="button" class="btn" id="verifyIdpBtn">GET IDP</button>
+      </div>
+
+      <div class="login-alert" id="idpAlert"></div>
+
+      <div class="summary-list" id="idpResultBox" style="display:none;">
+        <div class="summary-row">
+          <span>Match / Code</span>
+          <span id="idpResCode" style="color:var(--primary);">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Room ID</span>
+          <span id="idpResRoomId" style="color:var(--accent); font-size:15px;">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Password</span>
+          <span id="idpResPass" style="color:var(--green); font-size:15px;">—</span>
+        </div>
+      </div>
+
+      <div class="settings-action-grid" id="idpCopyActions" style="display:none;">
+        <button type="button" class="mini-action-card" id="copyIdpRoomBtn">
+          <span>📋 Copy Room ID</span><small>Tap to copy ID</small>
+        </button>
+        <button type="button" class="mini-action-card" id="copyIdpPassBtn">
+          <span>🔒 Copy Password</span><small>Tap to copy Pass</small>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-ghost" id="closeIdpBtn">← Back to Portal</button>
+    </section>
+
+    <!-- ANNOUNCEMENT BANNER -->
+    <section class="announcement-card" id="announcementBanner" aria-label="Announcement">
+      <div class="announcement-head">
+        <span class="announcement-badge">❄ Live Announcement</span>
+        <span class="ice-pill">NOW</span>
+      </div>
+      <div class="announcement-poster-wrap" id="announcementPosterWrap">
+        <img id="announcementPosterImg" src="" alt="Announcement Poster">
+      </div>
+      <a class="btn btn-saffron announcement-link-btn" id="announcementLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="openAnnouncementLink">OPEN LINK</span>
+      </a>
+    </section>
+
+    <!-- LOGIN GATE -->
+    <section class="glass-card" id="loginCard">
+      <div class="hero-banner">
+        <div class="hero-crystal-icon">❄️</div>
+        <div class="hero-badge">AUTHORIZED ACCESS ONLY</div>
+        <h2 data-i18n="restrictedTitle">Squad Registration Gate</h2>
+        <p data-i18n-html="restrictedDesc">Enter your official <strong>Booking Code</strong> issued by FG ESPORTS to unlock your squad slot.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="bookingCodeInput"><span data-i18n="bookingCodeLabel">Official Booking Code</span> <span class="req">*</span></label>
+          <div class="code-input-wrap">
+            <div class="code-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            </div>
+            <input id="bookingCodeInput" type="text" placeholder="Enter Booking Code" autocomplete="off" required>
+          </div>
+        </div>
+
+        <div class="login-alert" id="loginAlert"></div>
+
+        <button class="btn" id="verifyLoginBtn" type="submit">
+          <span data-i18n="verifyBtn">UNLOCK GLACIER PORTAL</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="info-note" style="margin-bottom:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>Verified captains get instant access to live slots, QR payment, status tracking, and official E-Receipts.</span>
+      </div>
+    </section>
+
+    <!-- PROTECTED PORTAL -->
+    <div id="portalWrapper" style="display:none; flex-direction:column; gap:14px;">
+
+      <div class="glass-card" id="mainFormCard">
+        <div class="card-header-row">
+          <div class="card-title" id="bannerTitle">Squad Registration</div>
+          <span class="ice-pill" id="appIdBadge">FGE-2026</span>
+        </div>
+
+        <!-- 3-STEP PROGRESS CHIPS -->
+        <div class="step-bar">
+          <div class="step-chip active" id="stepChip1">01 • SQUAD</div>
+          <div class="step-chip" id="stepChip2">02 • PAYMENT</div>
+          <div class="step-chip" id="stepChip3">03 • RECEIPT</div>
+        </div>
+
+        <!-- SCREEN 1: SQUAD DETAILS -->
+        <section class="screen active" id="detailsScreen">
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-tile-lbl">Access Status</span>
+              <span class="stat-tile-val" id="activeCodeBadge">✓ Code: —</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-lbl">Live Capacity</span>
+              <span class="stat-tile-val" style="color:var(--primary);"><i class="live-dot"></i><span id="capacityBadge">25 Slots</span></span>
+            </div>
+          </div>
+
+          <div class="saved-receipt-bar" id="savedReceiptBar">
+            <span id="savedReceiptLabel">📄 Saved E-Receipt</span>
+            <button type="button" class="saved-receipt-btn" id="restoreReceiptBtn">Open Slip</button>
+          </div>
+
+          <div class="quota-full-banner" id="quotaFullBanner">
+            <h3>🚫 QUOTA FULL — 25/25 SLOTS</h3>
+            <p>All 25 tournament slots are currently allotted.</p>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-header">
+              <span class="tier-label">🏆 Tournament Tier</span>
+              <span class="tier-badge" id="tierModeTag">CLASSIC SQUAD</span>
+            </div>
+            <select id="tournamentTierSelect">
+              <option value="T1 Pro Scrims (Classic Squad)" data-tag="T1 PRO LOBBY" data-note="Invite & Verified Tier-1 Competitive Lobby · 3 Maps (Erangel, Miramar, Sanhok)">T1 Pro Scrims — Elite Competitive Lobby</option>
+              <option value="T2 Contender Scrims (Classic Squad)" data-tag="T2 CONTENDER" data-note="Open Tier-2 Qualifier Lobby · Top 5 qualify to T1 Pro Scrims">T2 Contender Scrims — Qualifier Lobby</option>
+              <option value="Underdog Rising Cup (Open Squad)" data-tag="UNDERDOG CUP" data-note="Special Underdog Squads Tournament · Fair-Play Monitored">Underdog Rising Cup — Open Squads</option>
+              <option value="TDM 4v4 Warehouse Clash" data-tag="TDM 4V4" data-note="Knockout 4v4 Team Deathmatch · M416 / Slide Rules Apply">TDM 4v4 — Warehouse Knockout Clash</option>
+            </select>
+            <div class="tier-meta" id="tierMetaNote">Invite & Verified Tier-1 Competitive Lobby · 3 Maps</div>
+          </div>
+
+          <div class="slot-widget" id="openSlotPickerBtn" role="button" tabindex="0">
+            <div>
+              <div class="slot-widget-label" data-i18n="slotPickerLabel">Preferred Slot</div>
+              <div class="slot-widget-val" id="slotSelectorValue">Auto-Allot (Next Vacant)</div>
+              <div class="slot-widget-sub" data-i18n="slotPickerSub">Tap to pick a vacant slot from live list</div>
+            </div>
+            <div class="slot-widget-pill" data-i18n="selectSlotBtn">Pick ▾</div>
+          </div>
+
+          <form id="registrationForm" novalidate>
+            <div class="sub-divider" data-i18n="secA">Section A • Team &amp; Captain</div>
+
+            <div class="field">
+              <label for="teamName"><span data-i18n="lblTeam">Official Squad / Team Name</span> <span class="req">*</span></label>
+              <input id="teamName" type="text" placeholder="Enter registered squad name" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="whatsappNumber"><span data-i18n="lblPhone">Captain WhatsApp</span> <span class="req">*</span></label>
+                <input id="whatsappNumber" type="tel" autocomplete="tel" inputmode="numeric" maxlength="12" placeholder="10-digit mobile" required>
+              </div>
+              <div class="field">
+                <label for="captainUid"><span data-i18n="lblUid">Captain BGMI UID</span> <span class="opt">(Opt)</span></label>
+                <input id="captainUid" type="text" inputmode="numeric" maxlength="12" placeholder="5123456789">
+              </div>
+            </div>
+
+            <div class="sub-divider" data-i18n="secB">Section B • Squad Roster</div>
+
+            <div class="mode-pills" id="rosterModeGroup" role="group" aria-label="Roster Mode">
+              <button type="button" class="mode-choice" data-mode="solo">Solo (1)</button>
+              <button type="button" class="mode-choice" data-mode="duo">Duo (2)</button>
+              <button type="button" class="mode-choice active" data-mode="squad">Squad (4)</button>
+            </div>
+
+            <div class="players" id="playersGrid">
+              <div class="player" id="player1Wrap"><b>P1</b><input id="player1" type="text" placeholder="Player 1 (IGL) *" required></div>
+              <div class="player" id="player2Wrap"><b>P2</b><input id="player2" type="text" placeholder="Player 2 IGN *" required></div>
+              <div class="player" id="player3Wrap"><b>P3</b><input id="player3" type="text" placeholder="Player 3 IGN *" required></div>
+              <div class="player" id="player4Wrap"><b>P4</b><input id="player4" type="text" placeholder="Player 4 IGN *" required></div>
+            </div>
+
+            <button class="sub-toggle-btn" id="toggleSubBtn" type="button">+ Add 5th Substitute Player (P5 — Optional)</button>
+            <div class="sub-player-wrap" id="subPlayerWrap">
+              <div class="player"><b>P5</b><input id="player5" type="text" placeholder="Player 5 (Substitute IGN)"></div>
+            </div>
+
+            <div class="login-alert" id="formAlert"></div>
+
+            <button class="btn" id="proceedToPayBtn" type="submit">
+              <span data-i18n="saveProceedBtn">CONTINUE TO PAYMENT</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- SCREEN 2: PAYMENT -->
+        <section class="screen" id="paymentScreen">
+          <p class="section-hint">Scan the official UPI QR below (live-synced) and enter your 12-digit UTR number.</p>
+          <div class="payment-box">
+            <h3 id="qrSheetTitle">OFFICIAL UPI PAYMENT QR</h3>
+            <p id="qrSheetSub">PhonePe · Google Pay · Paytm · BHIM UPI</p>
+            <div class="challan-tier-tag" id="challanTierDisplay">🏆 Tier: T1 Pro Scrims</div>
+            <br>
+            <div class="qr-upi-pill" id="qrUpiPill" style="display:none;" title="Tap to copy UPI ID">
+              <span id="qrUpiText">UPI: —</span><span>📋</span>
+            </div>
+            <div class="qr-frame" id="qrTapBox" title="Tap for Full Screen QR">
+              <img id="qrImage" src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Payment QR Code">
+            </div>
+            <div class="qr-sync-status" id="qrSyncStatus">● Syncing QR from Google Sheet...</div>
+            <div class="qr-actions-row">
+              <button class="qr-mini-btn" id="openFullQrBtn" type="button">🔍 Full-Screen QR</button>
+              <button class="qr-mini-btn" id="refreshQrBtn" type="button">🔄 Refresh QR</button>
+            </div>
+            <div class="warning-box">
+              <span><strong>Mandatory:</strong> Keep your payment screenshot ready to attach in WhatsApp chat after submitting.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="utrNumber">12-Digit UPI UTR / Ref Number <span class="req">*</span></label>
+            <input id="utrNumber" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901" required>
+          </div>
+
+          <label class="payment-check" for="paymentDone">
+            <input type="checkbox" id="paymentDone">
+            <span>
+              <strong>Payment Self-Declaration</strong>
+              <small>I confirm that I have paid the fee via the QR above and entered a valid 12-digit UTR number.</small>
+            </span>
+          </label>
+
+          <div class="login-alert" id="paymentAlert"></div>
+          <div class="status-pill-bar" id="paymentStatus">Status: Enter 12-digit UTR &amp; tick declaration box.</div>
+
+          <button class="btn" id="continueBooking" type="button" disabled>REVIEW &amp; BOOK SLOT</button>
+          <button class="btn btn-ghost" id="backDetails" type="button">← Back to Squad Details</button>
+        </section>
+
+        <!-- SCREEN 3: RECEIPT -->
+        <section class="screen" id="bookingScreen">
+          <p class="section-hint">Download your E-Receipt PNG and submit your registration to the FG ESPORTS WhatsApp desk.</p>
+          <div class="summary-list">
+            <div class="summary-row"><span>Application ID</span><span id="summaryAppId" style="color:var(--primary)"></span></div>
+            <div class="summary-row"><span>Booking Code</span><span id="summaryCode"></span></div>
+            <div class="summary-row"><span>Tournament Tier</span><span id="summaryTier" style="color:var(--accent)"></span></div>
+            <div class="summary-row"><span>Preferred Slot</span><span id="summarySlot" style="color:var(--primary)"></span></div>
+            <div class="summary-row"><span>Squad Name</span><span id="summaryTeam"></span></div>
+            <div class="summary-row"><span>Captain Contact</span><span id="summaryPhone"></span></div>
+            <div class="summary-row"><span>Player 1 (IGL)</span><span id="summaryP1"></span></div>
+            <div class="summary-row"><span>Player 2</span><span id="summaryP2"></span></div>
+            <div class="summary-row"><span>Player 3</span><span id="summaryP3"></span></div>
+            <div class="summary-row"><span>Player 4</span><span id="summaryP4"></span></div>
+            <div class="summary-row"><span>Player 5 (Sub)</span><span id="summaryP5"></span></div>
+            <div class="summary-row"><span>12-Digit UTR</span><span id="summaryUtr" style="color:var(--green)"></span></div>
+          </div>
+          <button class="btn btn-saffron" id="downloadReceiptBtn" type="button" style="margin-bottom:10px;">⬇ DOWNLOAD OFFICIAL E-RECEIPT (PNG)</button>
+          <button class="btn btn-green" id="sendWhatsApp" type="button">SUBMIT • BOOK NOW</button>
+          <button class="btn btn-ghost" id="backPayment" type="button">← Back to Payment</button>
+        </section>
+      </div>
+
+      <!-- LIVE SLOT REGISTRY -->
+      <section class="glass-card screen" id="slotsScreen">
+        <div class="card-header-row">
+          <div class="card-title">📊 Live Slot Register</div>
+          <span class="ice-pill" id="slotCount">Syncing...</span>
+        </div>
+        <p class="section-hint">Tap any green <strong>VACANT</strong> row to lock it directly for your squad.</p>
+        <div class="slot-filter-bar">
+          <input type="text" id="slotSearchInput" placeholder="Search squad or slot...">
+          <select id="slotStatusFilter">
+            <option value="all">All (25)</option>
+            <option value="vacant">Vacant</option>
+            <option value="booked">Filled</option>
+          </select>
+        </div>
+        <div class="slot-table-wrap">
+          <table class="slot-table">
+            <thead><tr><th>Slot</th><th>Squad Name</th><th style="text-align:right">Status</th></tr></thead>
+            <tbody id="slotList"></tbody>
+          </table>
+        </div>
+        <div class="slot-message" id="slotMessage">Fetching live register...</div>
+        <button class="btn" id="refreshSlots" type="button" style="margin-top:12px;">
+          <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span id="refreshBtnText">SYNC LIVE SLOTS</span>
+        </button>
+        <button class="btn btn-ghost" id="backFromSlots" type="button">← Back to Form</button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FLOATING GLASS DOCK -->
+  <nav class="app-bottom-nav" id="appBottomNav" aria-label="Navigation">
+    <button class="nav-tab active" id="navHomeBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="navPortal">Portal</span>
+    </button>
+    <button class="nav-tab" id="openSlots" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span data-i18n="navSlots">Slots</span>
+    </button>
+    <button class="nav-tab" id="openTrackBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="navTrack">Track</span>
+    </button>
+    <button class="nav-tab" id="openMoreMenuBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span data-i18n="navDesk">Rules</span>
+    </button>
+    <button class="nav-tab" id="navSettingsBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="navSettings">Settings</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="moreMenuModal">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <h2>FG ESPORTS • Desk &amp; Info</h2>
+    <p>Quick access to tournament rules, points table, and captain support.</p>
+    <button class="btn" id="openRulesBtn" type="button" style="margin-bottom:10px;">📜 RULEBOOK &amp; POINTS TABLE</button>
+    <a class="btn btn-green" href="https://api.whatsapp.com/send?phone=918954115005&text=Hello%20FG%20ESPORTS%20Desk%2C%20I%20need%20help%20regarding%20slot%20registration." target="_blank" rel="noopener noreferrer" style="margin-bottom:10px;">💬 WHATSAPP DESK</a>
+    <a class="btn btn-ghost" href="tel:+918954115005" style="margin-top:0;">📞 CALL ADMIN (+91 89541 15005)</a>
+    <button class="btn btn-ghost" id="closeMoreMenuBtn" type="button">Close</button>
   </div>
+</div>
 
-  <div class="info">
-   <div class="info-card">
-    <small>PLATFORM</small>
-    <strong>FG ESPORTS</strong>
-   </div>
-
-   <div class="info-card">
-    <small>SYSTEM STATUS</small>
-    <strong>Under Management</strong>
-   </div>
+<div class="modal-overlay" id="slotPickerModal">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="card-header-row" style="margin-bottom:6px;">
+      <h2 style="margin:0;">🎯 Select Slot</h2>
+      <span class="ice-pill" id="pickerModalCount">25 Slots</span>
+    </div>
+    <p style="margin-bottom:8px;">Tap any <strong>VACANT</strong> slot below or keep Auto-Allot:</p>
+    <div class="picker-list-wrap" id="slotPickerList"></div>
+    <button class="btn btn-ghost" id="closeSlotPickerBtn" type="button" style="margin-top:0;">Close</button>
   </div>
+</div>
 
- </div>
-</main>
+<div class="qr-fullscreen-overlay" id="qrFullModal">
+  <div class="qr-fs-topbar">FG ESPORTS • OFFICIAL PAYMENT QR</div>
+  <div class="qr-fs-center">
+    <div class="qr-fs-card">
+      <img id="qrFullImage" src="https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee" alt="Full Screen UPI QR">
+    </div>
+    <div class="qr-fs-caption" id="qrFsCaption">Scan via PhonePe / GPay / Paytm</div>
+  </div>
+  <div class="qr-fs-bottombar">
+    <button class="btn" id="qrBackBottomBtn" type="button">← BACK TO PAYMENT</button>
+  </div>
+</div>
 
-<footer>
- © 2026 <span>FG ESPORTS</span>. ALL RIGHTS RESERVED.
- <br>THANK YOU FOR YOUR PATIENCE.
-</footer>
+<div class="modal-overlay" id="successModal">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <h2>✅ Ready to Send</h2>
+    <p>Open WhatsApp Desk below and <strong>attach your UPI payment screenshot</strong> before sending.</p>
+    <a class="btn btn-green" id="openWhatsApp" href="#" target="_blank" rel="noopener noreferrer">OPEN WHATSAPP &amp; SEND →</a>
+    <button class="btn btn-saffron" id="modalReceiptBtn" type="button" style="margin-top:10px;">⬇ Download E-Receipt (PNG)</button>
+    <button class="btn btn-ghost" id="copyMsgBtn" type="button">Copy Formatted Message</button>
+    <div class="copy-status" id="copyStatus"></div>
+    <button class="btn btn-ghost" id="closeModal" type="button" style="margin-top:6px;">Close</button>
+  </div>
+</div>
 
+<div class="modal-overlay" id="rulesModal">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="card-header-row" style="margin-bottom:8px;">
+      <h2 style="margin:0;">📜 Rules &amp; Points</h2>
+      <span class="ice-pill">CIRCULAR-2026</span>
+    </div>
+    <table class="pts-grid">
+      <thead><tr><th>Match</th><th>Map</th><th>Check-in</th></tr></thead>
+      <tbody>
+        <tr><td>Match 01</td><td>Erangel (Squad)</td><td>15 Mins Before</td></tr>
+        <tr><td>Match 02</td><td>Miramar (Squad)</td><td>10 Mins After M1</td></tr>
+        <tr><td>Match 03</td><td>Sanhok / Erangel</td><td>10 Mins After M2</td></tr>
+      </tbody>
+    </table>
+    <ul class="rules-list">
+      <li><strong>ID &amp; Password:</strong> Shared 15 mins before start to verified captains.</li>
+      <li><strong>Slot Discipline:</strong> Sit strictly in your allotted slot (1–25).</li>
+      <li><strong>Fair Play:</strong> Emulators, hacks, or teaming = permanent ban.</li>
+      <li><strong>Proof:</strong> End-screen screenshots mandatory for disputes.</li>
+    </ul>
+    <table class="pts-grid">
+      <thead><tr><th>Rank</th><th>Placement</th><th>Finish Bonus</th></tr></thead>
+      <tbody>
+        <tr><td>#1 (WWCD)</td><td>10 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#2 Place</td><td>6 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#3 Place</td><td>5 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#4 Place</td><td>4 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#5 Place</td><td>3 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#6 Place</td><td>2 Pts</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#7 – #8</td><td>1 Pt</td><td>1 Finish = 1 Pt</td></tr>
+        <tr><td>#9 – #25</td><td>0 Pts</td><td>1 Finish = 1 Pt</td></tr>
+      </tbody>
+    </table>
+    <button class="btn" id="closeRulesBtn" type="button">GOT IT</button>
+  </div>
+</div>
+
+<script>
+const ADMIN_WHATSAPP = "918954115005";
+const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1LgTQYkjmwG_ZAIqqljeGB2x0mvVzeBEdjRsL2kD6IAQ/export?format=csv";
+const SLOT_API_URL = "https://docs.google.com/spreadsheets/d/1BqtcZpYSSA6RaNzcPP-oRjgHs7782-zhDOL_5xN8iWo/export?format=csv";
+const QR_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1ZmVrEp8EJnUXg6N816UtvsNhPgH46t0qqiz60drPPkE/export?format=csv";
+const ANNOUNCEMENT_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1pzv7uaaDrXXlLuhNHAwUBra2BYPzvtbyTVOzpSjm2As/export?format=csv";
+// Google Sheet CSV URL (Columns: IDP Code, Room ID, Password)
+const IDP_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1eQemOvs4oTdXbUO_2-GTTWbliTA9KPIFj4bYdfam9vY/export?format=csv";
+const DEFAULT_QR_IMAGE = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
+
+let verifiedBookingCode = "";
+let generatedWhatsappMessage = "";
+let lastFormScreen = "details";
+let isFetchingSlots = false;
+let isFetchingQr = false;
+let isFetchingAnnouncement = false;
+let preferredSlotNumber = null;
+let occupiedSlotsSet = new Set();
+let allottedTeamNamesSet = new Set();
+let autoSyncIntervalId = null;
+let toastTimeoutId = null;
+let hasActiveAnnouncement = false;
+let cachedSlotItems = [];
+let rosterMode = "squad";
+let currentLang = localStorage.getItem("FG_lang") || "en";
+
+let applicationId = sessionStorage.getItem("FG_app_id") || ("FGE-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
+sessionStorage.setItem("FG_app_id", applicationId);
+
+const DEFAULT_SETTINGS = {
+  theme: "glacier",
+  compactMode: false,
+  reducedMotion: false,
+  autoSync: false,
+  soundHaptics: true,
+  rememberCode: true,
+  defaultTier: "T1 Pro Scrims (Classic Squad)"
+};
+
+let appSettings = { ...DEFAULT_SETTINGS };
+try {
+  const saved = localStorage.getItem("FG_app_settings");
+  if (saved) appSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+} catch (e) {}
+
+const i18nDict = {
+  en: {
+    langBtn: "🌐 हिंदी",
+    portalDesc: "Glacier Arena • Official App",
+    openAnnouncementLink: "OPEN LINK",
+    restrictedTitle: "Squad Registration Gate",
+    restrictedDesc: "Enter your official <strong>Booking Code</strong> issued by FG ESPORTS to unlock your squad slot.",
+    bookingCodeLabel: "Official Booking Code",
+    verifyBtn: "UNLOCK GLACIER PORTAL",
+    slotPickerLabel: "Preferred Slot",
+    slotPickerSub: "Tap to pick a vacant slot from live list",
+    selectSlotBtn: "Pick ▾",
+    secA: "Section A • Team & Captain",
+    lblTeam: "Official Squad / Team Name",
+    lblPhone: "Captain WhatsApp",
+    lblUid: "Captain BGMI UID",
+    secB: "Section B • Squad Roster",
+    saveProceedBtn: "CONTINUE TO PAYMENT",
+    navPortal: "Portal",
+    navSlots: "Slots",
+    navTrack: "Track",
+    navDesk: "Rules",
+    navSettings: "Settings",
+    settingsTitle: "⚙️ App Settings",
+    settingsDesc: "Customize your frosted visual theme, live auto-sync, haptics, and saved squad data."
+  },
+  hi: {
+    langBtn: "🌐 EN",
+    portalDesc: "ग्लेशियर एरीना • आधिकारिक ऐप",
+    openAnnouncementLink: "लिंक खोलें",
+    restrictedTitle: "स्क्वाड पंजीकरण द्वार",
+    restrictedDesc: "फॉर्म खोलने के लिए FG ESPORTS का आधिकारिक <strong>बुकिंग कोड</strong> दर्ज करें।",
+    bookingCodeLabel: "आधिकारिक बुकिंग कोड",
+    verifyBtn: "ग्लेशियर पोर्टल खोलें",
+    slotPickerLabel: "पसंदीदा स्लॉट",
+    slotPickerSub: "लाइव लिस्ट से खाली स्लॉट चुनने के लिए टैप करें",
+    selectSlotBtn: "चुनें ▾",
+    secA: "भाग A • टीम और कप्तान",
+    lblTeam: "आधिकारिक स्क्वाड / टीम का नाम",
+    lblPhone: "कप्तान व्हाट्सएप",
+    lblUid: "कप्तान BGMI UID",
+    secB: "भाग B • स्क्वाड रोस्टर",
+    saveProceedBtn: "भुगतान पर आगे बढ़ें",
+    navPortal: "पोर्टल",
+    navSlots: "स्लॉट्स",
+    navTrack: "ट्रैक",
+    navDesk: "नियम",
+    navSettings: "सेटिंग्स",
+    settingsTitle: "⚙️ ऐप सेटिंग्स",
+    settingsDesc: "थीम, लाइव सिंक, साउंड फीडबैक और सेव स्क्वाड डेटा कस्टमाइज़ करें।"
+  }
+};
+
+// DOM refs
+const $ = id => document.getElementById(id);
+const appToast = $("appToast"), appToastIcon = $("appToastIcon"), appToastText = $("appToastText");
+const appContent = $("appContent"), appBottomNav = $("appBottomNav");
+const announcementBanner = $("announcementBanner"), announcementPosterWrap = $("announcementPosterWrap");
+const announcementPosterImg = $("announcementPosterImg"), announcementLinkBtn = $("announcementLinkBtn");
+const loginCard = $("loginCard"), portalWrapper = $("portalWrapper");
+const trackStatusCard = $("trackStatusCard"), settingsCard = $("settingsCard"), developerCard = $("developerCard"), idpCard = $("idpCard");
+const loginForm = $("loginForm"), bookingCodeInput = $("bookingCodeInput");
+const loginAlert = $("loginAlert"), formAlert = $("formAlert"), paymentAlert = $("paymentAlert");
+const verifyLoginBtn = $("verifyLoginBtn");
+const navHomeBtn = $("navHomeBtn"), openSlotsBtn = $("openSlots"), openTrackBtn = $("openTrackBtn"), navSettingsBtn = $("navSettingsBtn"), logoutBtn = $("logoutBtn");
+const noticeText = $("noticeText"), bookingContactRibbon = $("bookingContactRibbon");
+const activeCodeBadge = $("activeCodeBadge"), openSlotPickerBtn = $("openSlotPickerBtn"), slotSelectorValue = $("slotSelectorValue");
+const appIdBadge = $("appIdBadge"), quotaFullBanner = $("quotaFullBanner"), proceedToPayBtn = $("proceedToPayBtn");
+const savedReceiptBar = $("savedReceiptBar"), savedReceiptLabel = $("savedReceiptLabel");
+const tournamentTierSelect = $("tournamentTierSelect"), tierModeTag = $("tierModeTag"), tierMetaNote = $("tierMetaNote"), challanTierDisplay = $("challanTierDisplay");
+const qrImage = $("qrImage"), qrFullImage = $("qrFullImage"), qrSyncStatus = $("qrSyncStatus"), qrUpiPill = $("qrUpiPill"), qrUpiText = $("qrUpiText");
+const qrSheetTitle = $("qrSheetTitle"), qrSheetSub = $("qrSheetSub"), qrFsCaption = $("qrFsCaption"), refreshQrBtn = $("refreshQrBtn");
+const form = $("registrationForm"), utrInput = $("utrNumber"), paymentCheckbox = $("paymentDone"), continueBooking = $("continueBooking");
+const paymentStatus = $("paymentStatus"), bannerTitle = $("bannerTitle"), mainFormCard = $("mainFormCard");
+const toggleSubBtn = $("toggleSubBtn"), subPlayerWrap = $("subPlayerWrap"), player5Input = $("player5");
+const rosterModeGroup = $("rosterModeGroup"), player2Wrap = $("player2Wrap"), player3Wrap = $("player3Wrap"), player4Wrap = $("player4Wrap");
+const screens = { details: $("detailsScreen"), payment: $("paymentScreen"), booking: $("bookingScreen"), slots: $("slotsScreen") };
+const slotList = $("slotList"), slotCount = $("slotCount"), slotMessage = $("slotMessage"), capacityBadge = $("capacityBadge");
+const refreshSlotsBtn = $("refreshSlots"), refreshIcon = $("refreshIcon"), refreshBtnText = $("refreshBtnText");
+const slotSearchInput = $("slotSearchInput"), slotStatusFilter = $("slotStatusFilter");
+const slotPickerModal = $("slotPickerModal"), slotPickerList = $("slotPickerList"), pickerModalCount = $("pickerModalCount");
+const openWhatsAppLink = $("openWhatsApp"), copyMsgBtn = $("copyMsgBtn"), copyStatus = $("copyStatus");
+const successModal = $("successModal"), rulesModal = $("rulesModal"), moreMenuModal = $("moreMenuModal"), qrFullModal = $("qrFullModal");
+const openIdpBtn = $("openIdpBtn"), closeIdpBtn = $("closeIdpBtn"), idpCodeInput = $("idpCodeInput"), verifyIdpBtn = $("verifyIdpBtn");
+const idpAlert = $("idpAlert"), idpResultBox = $("idpResultBox"), idpCopyActions = $("idpCopyActions");
+const idpResCode = $("idpResCode"), idpResRoomId = $("idpResRoomId"), idpResPass = $("idpResPass");
+const trackQueryInput = $("trackQueryInput"), runTrackSearchBtn = $("runTrackSearchBtn"), trackResultBox = $("trackResultBox");
+const trackResTitle = $("trackResTitle"), trackResBadge = $("trackResBadge"), trackResMeta = $("trackResMeta");
+const themeSelectorGroup = $("themeSelectorGroup"), optCompactMode = $("optCompactMode"), optReducedMotion = $("optReducedMotion");
+const optAutoSync = $("optAutoSync"), optSoundHaptics = $("optSoundHaptics"), optRememberCode = $("optRememberCode"), optDefaultTier = $("optDefaultTier");
+const settingsAppIdLabel = $("settingsAppIdLabel");
+const draftFieldIds = ["teamName", "whatsappNumber", "captainUid", "player1", "player2", "player3", "player4", "player5", "utrNumber"];
+
+appIdBadge.textContent = applicationId;
+settingsAppIdLabel.textContent = applicationId;
+
+// SOUND & HAPTICS
+let audioCtx = null;
+function playFeedback(type = "tap") {
+  if (!appSettings.soundHaptics) return;
+  try {
+    if (navigator.vibrate) navigator.vibrate(type === "success" ? [16, 28, 16] : type === "error" ? [38, 28, 38] : 9);
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    osc.type = type === "error" ? "sawtooth" : type === "success" ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(type === "error" ? 210 : type === "success" ? 560 : 680, now);
+    if (type === "success") osc.frequency.exponentialRampToValueAtTime(840, now + 0.11);
+    gain.gain.setValueAtTime(0.04, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+    osc.start(now); osc.stop(now + 0.11);
+  } catch (e) {}
+}
+
+function showToast(msg, variant = "info", icon = "❄") {
+  clearTimeout(toastTimeoutId);
+  appToast.className = "app-toast " + variant;
+  appToastIcon.textContent = icon;
+  appToastText.textContent = msg;
+  requestAnimationFrame(() => appToast.classList.add("show"));
+  toastTimeoutId = setTimeout(() => appToast.classList.remove("show"), 2500);
+}
+
+function copyTextSafe(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); if (cb) cb(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function saveAppSettings() {
+  try { localStorage.setItem("FG_app_settings", JSON.stringify(appSettings)); } catch (e) {}
+}
+
+function manageAutoSyncTimer() {
+  if (autoSyncIntervalId) { clearInterval(autoSyncIntervalId); autoSyncIntervalId = null; }
+  if (appSettings.autoSync && verifiedBookingCode) {
+    autoSyncIntervalId = setInterval(() => { if (!isFetchingSlots) loadSlots(true); }, 30000);
+  }
+}
+
+function applyAppSettings() {
+  document.documentElement.setAttribute("data-theme", appSettings.theme || "glacier");
+  document.documentElement.setAttribute("data-compact", appSettings.compactMode ? "true" : "false");
+  document.documentElement.setAttribute("data-motion", appSettings.reducedMotion ? "reduced" : "normal");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", appSettings.theme === "frost" ? "#eef7ff" : appSettings.theme === "aurora" ? "#07031c" : "#040d1b");
+  themeSelectorGroup.querySelectorAll(".theme-choice").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-theme-val") === appSettings.theme));
+  optCompactMode.checked = Boolean(appSettings.compactMode);
+  optReducedMotion.checked = Boolean(appSettings.reducedMotion);
+  optAutoSync.checked = Boolean(appSettings.autoSync);
+  optSoundHaptics.checked = Boolean(appSettings.soundHaptics);
+  optRememberCode.checked = Boolean(appSettings.rememberCode);
+  if (appSettings.defaultTier) optDefaultTier.value = appSettings.defaultTier;
+  manageAutoSyncTimer();
+}
+
+themeSelectorGroup.querySelectorAll(".theme-choice").forEach(btn => {
+  btn.addEventListener("click", () => {
+    appSettings.theme = btn.getAttribute("data-theme-val");
+    saveAppSettings(); applyAppSettings(); playFeedback("tap");
+    showToast(`Theme: ${btn.textContent.trim()}`, "success", "❄️");
+  });
+});
+
+optCompactMode.addEventListener("change", () => { appSettings.compactMode = optCompactMode.checked; saveAppSettings(); applyAppSettings(); playFeedback("tap"); });
+optReducedMotion.addEventListener("change", () => { appSettings.reducedMotion = optReducedMotion.checked; saveAppSettings(); applyAppSettings(); playFeedback("tap"); });
+optAutoSync.addEventListener("change", () => { appSettings.autoSync = optAutoSync.checked; saveAppSettings(); applyAppSettings(); playFeedback("tap"); showToast(appSettings.autoSync ? "Auto-Sync ON (30s)" : "Auto-Sync OFF", "info", "⚡"); });
+optSoundHaptics.addEventListener("change", () => { appSettings.soundHaptics = optSoundHaptics.checked; saveAppSettings(); if (appSettings.soundHaptics) playFeedback("success"); });
+optRememberCode.addEventListener("change", () => {
+  appSettings.rememberCode = optRememberCode.checked; saveAppSettings();
+  if (!appSettings.rememberCode) localStorage.removeItem("FG_saved_code_persist");
+  else if (verifiedBookingCode) localStorage.setItem("FG_saved_code_persist", verifiedBookingCode);
+});
+optDefaultTier.addEventListener("change", () => {
+  appSettings.defaultTier = optDefaultTier.value; saveAppSettings();
+  tournamentTierSelect.value = appSettings.defaultTier; syncTierUI(); playFeedback("tap");
+  showToast("Default tier saved", "success", "🏆");
+});
+
+$("settingsCopyRosterBtn").addEventListener("click", () => {
+  const d = getDetails();
+  if (!d.team && !d.players[0]) { playFeedback("error"); showToast("Fill squad roster first!", "warn", "⚠️"); return; }
+  copyTextSafe(`FG ESPORTS ROSTER\nTeam: ${d.team}\nP1: ${d.players[0]}\nP2: ${d.players[1]}\nP3: ${d.players[2]}\nP4: ${d.players[3]}\nP5: ${d.players[4]}`, () => {
+    playFeedback("success"); showToast("Roster copied!", "success", "📋");
+  });
+});
+$("settingsForceSyncBtn").addEventListener("click", async () => {
+  playFeedback("tap"); showToast("Syncing Slots & QR...", "info", "🔄");
+  await Promise.all([loadSlots(true), loadPaymentQrFromSheet()]);
+  playFeedback("success"); showToast("Live data synced!", "success", "✓");
+});
+$("settingsClearDraftBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("FG_form_draft"); preferredSlotNumber = null;
+  draftFieldIds.forEach(id => { const el = $(id); if (el) { el.value = ""; el.classList.remove("input-error"); } });
+  setRosterMode("squad");
+  subPlayerWrap.classList.remove("active");
+  toggleSubBtn.textContent = "+ Add 5th Substitute Player (P5 — Optional)";
+  paymentCheckbox.checked = false;
+  updatePaymentButtonState(); updateSelectedSlotUI(); playFeedback("success");
+  showToast("Draft cleared!", "success", "🧹");
+});
+$("settingsResetAllBtn").addEventListener("click", () => {
+  localStorage.clear(); sessionStorage.clear();
+  appSettings = { ...DEFAULT_SETTINGS }; applyAppSettings(); applyLanguage("en");
+  checkSavedReceiptRecovery(); showToast("App reset complete!", "warn", "⚠️"); lockPortal();
+});
+
+function closeAllOverlays() {
+  [slotPickerModal, successModal, rulesModal, moreMenuModal, qrFullModal].forEach(m => m.classList.remove("active"));
+  document.body.classList.remove("modal-open");
+}
+function syncBodyScrollLock() {
+  const anyOpen = [slotPickerModal, successModal, rulesModal, moreMenuModal, qrFullModal].some(m => m.classList.contains("active"));
+  document.body.classList.toggle("modal-open", anyOpen);
+}
+function setBottomNavActive(tabId) {
+  [navHomeBtn, openSlotsBtn, openTrackBtn, navSettingsBtn].forEach(b => b && b.classList.remove("active"));
+  if (tabId && $(tabId)) $(tabId).classList.add("active");
+}
+function syncAnnouncementVisibility() {
+  const isLogin = loginCard.style.display !== "none" && !verifiedBookingCode;
+  const show = Boolean(isLogin && hasActiveAnnouncement);
+  announcementBanner.classList.toggle("active", show);
+  loginCard.classList.toggle("login-compact", show);
+  document.body.classList.toggle("login-locked", isLogin);
+  document.documentElement.classList.toggle("login-locked", isLogin);
+}
+
+function updateStepChips(name) {
+  const c1 = $("stepChip1"), c2 = $("stepChip2"), c3 = $("stepChip3");
+  c1.className = "step-chip" + (name === "details" ? " active" : " done");
+  c2.className = "step-chip" + (name === "payment" ? " active" : name === "booking" ? " done" : "");
+  c3.className = "step-chip" + (name === "booking" ? " active" : "");
+}
+
+function showScreen(name) {
+  closeAllOverlays();
+  settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  portalWrapper.style.display = "flex"; loginCard.style.display = "none";
+  appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
+  Object.values(screens).forEach(s => s.classList.remove("active"));
+  if (screens[name]) screens[name].classList.add("active");
+  const isSlots = name === "slots";
+  mainFormCard.style.display = isSlots ? "none" : "block";
+  setBottomNavActive(isSlots ? "openSlots" : "navHomeBtn");
+  if (!isSlots) {
+    lastFormScreen = name;
+    updateStepChips(name);
+    bannerTitle.textContent = { details: "Squad Registration", payment: "Fee Payment QR", booking: "Review & E-Receipt" }[name];
+  }
+  if (name === "payment") loadPaymentQrFromSheet();
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+// VIEW TOGGLES
+function openSettingsView() {
+  closeAllOverlays(); settingsCard.style.display = "block"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  loginCard.style.display = "none"; portalWrapper.style.display = "none";
+  appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
+  setBottomNavActive("navSettingsBtn"); playFeedback("tap");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function closeSettingsView() {
+  settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  if (verifiedBookingCode) { portalWrapper.style.display = "flex"; setBottomNavActive(screens.slots.classList.contains("active") ? "openSlots" : "navHomeBtn"); }
+  else { loginCard.style.display = "block"; appContent.classList.add("auth-centered"); setBottomNavActive("navHomeBtn"); }
+  syncAnnouncementVisibility();
+}
+function openDeveloperView() {
+  closeAllOverlays(); settingsCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  loginCard.style.display = "none"; portalWrapper.style.display = "none";
+  developerCard.style.display = "block";
+  appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
+  setBottomNavActive("navSettingsBtn"); playFeedback("tap");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+navSettingsBtn.addEventListener("click", () => (settingsCard.style.display === "block" || developerCard.style.display === "block") ? closeSettingsView() : openSettingsView());
+$("closeSettingsBtn").addEventListener("click", closeSettingsView);
+$("openDeveloperBtn").addEventListener("click", openDeveloperView);
+$("closeDeveloperBtn").addEventListener("click", openSettingsView);
+
+function openTrackView() {
+  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; idpCard.style.display = "none"; trackStatusCard.style.display = "block";
+  loginCard.style.display = "none"; portalWrapper.style.display = "none";
+  appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
+  setBottomNavActive("openTrackBtn"); playFeedback("tap"); trackQueryInput.focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function openIdpView() {
+  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none";
+  loginCard.style.display = "none"; portalWrapper.style.display = "none";
+  idpCard.style.display = "block";
+  appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
+  setBottomNavActive(null); playFeedback("tap");
+  idpCodeInput.focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+openIdpBtn.addEventListener("click", () => idpCard.style.display === "block" ? closeSettingsView() : openIdpView());
+closeIdpBtn.addEventListener("click", closeSettingsView);
+
+openTrackBtn.addEventListener("click", () => trackStatusCard.style.display === "block" ? closeSettingsView() : openTrackView());
+$("closeTrackBtn").addEventListener("click", closeSettingsView);
+navHomeBtn.addEventListener("click", () => {
+  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  if (verifiedBookingCode) showScreen(lastFormScreen || "details");
+  else { loginCard.style.display = "block"; portalWrapper.style.display = "none"; appContent.classList.add("auth-centered"); syncAnnouncementVisibility(); }
+  setBottomNavActive("navHomeBtn"); playFeedback("tap");
+});
+
+// NETWORK HELPER
+async function fetchWithRetry(url, timeoutMs = 8000, retries = 1) {
+  for (let i = 0; i <= retries; i++) {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), timeoutMs);
+    try {
+      const r = await fetch(url, { cache: "no-store", signal: c.signal });
+      clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.text();
+    } catch (e) { clearTimeout(t); if (i === retries) throw e; }
+  }
+}
+
+function parseCSVLine(line) {
+  const res = []; let cur = ""; let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+    else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
+    else cur += ch;
+  }
+  res.push(cur.trim());
+  return res.map(v => v.replace(/^"|"$/g, "").trim());
+}
+function parseCSVRows(text) {
+  return text.split(/\r?\n/).filter(l => l.trim()).map(parseCSVLine);
+}
+function setAlert(el, type, msg) {
+  el.className = type ? "login-alert " + type : "login-alert";
+  el.textContent = msg || "";
+}
+
+function normalizeQrSource(raw) {
+  const v = String(raw || "").trim();
+  if (!v) return "";
+  const df = v.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) || v.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i);
+  if (df && df[1]) return `https://drive.google.com/thumbnail?id=${df[1]}&sz=w1000`;
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^upi:\/\/pay/i.test(v)) return `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(v)}`;
+  if (/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(v)) return `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(`upi://pay?pa=${v}&pn=FG%20ESPORTS&cu=INR`)}`;
+  return "";
+}
+
+async function loadAnnouncementFromSheet() {
+  if (isFetchingAnnouncement) return;
+  isFetchingAnnouncement = true;
+  try {
+    const rows = parseCSVRows(await fetchWithRetry(ANNOUNCEMENT_SHEET_API_URL + "&_t=" + Date.now()));
+    if (!rows.length) { hasActiveAnnouncement = false; syncAnnouncementVisibility(); return; }
+    const h = rows[0].map(x => (x || "").toLowerCase());
+    const hasH = h.some(x => x.includes("poster") || x.includes("link") || x.includes("image") || x.includes("url"));
+    let rawP = "", rawL = "";
+    for (let i = hasH ? 1 : 0; i < rows.length; i++) {
+      if (!rawP && rows[i][0]) rawP = rows[i][0].trim();
+      if (!rawL && rows[i][1]) rawL = rows[i][1].trim();
+      if (rawP && rawL) break;
+    }
+    const pUrl = normalizeQrSource(rawP);
+    const lUrl = /^https?:\/\//i.test(rawL) ? rawL : /^www\./i.test(rawL) ? "https://" + rawL : "";
+    if (pUrl) {
+      announcementPosterImg.onerror = () => {
+        announcementPosterWrap.classList.remove("active");
+        if (!lUrl) { hasActiveAnnouncement = false; syncAnnouncementVisibility(); }
+      };
+      announcementPosterImg.src = pUrl;
+      announcementPosterWrap.classList.add("active");
+    } else {
+      announcementPosterWrap.classList.remove("active");
+    }
+    if (lUrl) { announcementLinkBtn.href = lUrl; announcementLinkBtn.classList.add("active"); } else announcementLinkBtn.classList.remove("active");
+    hasActiveAnnouncement = Boolean(pUrl || lUrl);
+    syncAnnouncementVisibility();
+  } catch (e) { hasActiveAnnouncement = false; syncAnnouncementVisibility(); }
+  finally { isFetchingAnnouncement = false; }
+}
+
+async function loadPaymentQrFromSheet() {
+  if (isFetchingQr) return;
+  isFetchingQr = true;
+  qrSyncStatus.textContent = "● Syncing QR from Sheet...";
+  try {
+    const rows = parseCSVRows(await fetchWithRetry(QR_SHEET_API_URL + "&_t=" + Date.now()));
+    let qrRaw = "", upi = "", title = "", sub = "";
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < rows[r].length; c++) {
+        const cell = (rows[r][c] || "").trim();
+        if (!cell) continue;
+        if (!qrRaw && (/^https?:\/\//i.test(cell) || /^upi:\/\/pay/i.test(cell) || /@/.test(cell))) qrRaw = cell;
+        if (!upi && /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(cell)) upi = cell;
+        if (r > 0 && !title && c === 0 && !/^http/i.test(cell)) title = cell;
+        if (r > 0 && !sub && c === 2 && !/^http/i.test(cell) && !cell.includes("@")) sub = cell;
+      }
+    }
+    const url = normalizeQrSource(qrRaw) || DEFAULT_QR_IMAGE;
+    qrImage.onerror = () => {
+      if (qrImage.src !== DEFAULT_QR_IMAGE) {
+        qrImage.src = DEFAULT_QR_IMAGE;
+        qrFullImage.src = DEFAULT_QR_IMAGE;
+        qrSyncStatus.textContent = "⚠ Using backup QR";
+      }
+    };
+    qrImage.src = url; qrFullImage.src = url;
+    qrSyncStatus.textContent = "✓ Live QR Synced";
+    if (title) qrSheetTitle.textContent = title;
+    if (sub) { qrSheetSub.textContent = sub; qrFsCaption.textContent = sub; }
+    if (upi) {
+      qrUpiText.textContent = "UPI: " + upi; qrUpiPill.style.display = "inline-flex";
+      qrUpiPill.onclick = () => copyTextSafe(upi, () => { playFeedback("success"); showToast("UPI ID copied!", "success", "📋"); });
+    } else qrUpiPill.style.display = "none";
+  } catch (e) {
+    qrImage.src = DEFAULT_QR_IMAGE;
+    qrFullImage.src = DEFAULT_QR_IMAGE;
+    qrSyncStatus.textContent = "⚠ Using backup QR";
+  }
+  finally { isFetchingQr = false; }
+}
+refreshQrBtn.addEventListener("click", () => { playFeedback("tap"); loadPaymentQrFromSheet(); });
+
+function syncTierUI() {
+  const opt = tournamentTierSelect.options[tournamentTierSelect.selectedIndex];
+  if (!opt) return;
+  tierModeTag.textContent = opt.getAttribute("data-tag") || "TIER";
+  tierMetaNote.textContent = opt.getAttribute("data-note") || "";
+  challanTierDisplay.textContent = "🏆 " + opt.value;
+}
+tournamentTierSelect.addEventListener("change", () => { syncTierUI(); saveDraftForm(); playFeedback("tap"); });
+
+// LANGUAGE
+function applyLanguage(lang) {
+  currentLang = lang; localStorage.setItem("FG_lang", lang);
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (i18nDict[lang][k]) el.textContent = i18nDict[lang][k]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); if (i18nDict[lang][k]) el.innerHTML = i18nDict[lang][k]; });
+}
+
+// IDP LOOKUP (GOOGLE SHEET)
+async function checkIdpCode() {
+  const code = idpCodeInput.value.trim();
+  if (!code) {
+    setAlert(idpAlert, "error", "Enter a valid IDP Code.");
+    idpCodeInput.classList.add("input-error", "shake");
+    setTimeout(() => idpCodeInput.classList.remove("shake"), 350);
+    return;
+  }
+  idpCodeInput.classList.remove("input-error");
+  verifyIdpBtn.disabled = true;
+  verifyIdpBtn.textContent = "...";
+  idpResultBox.style.display = "none";
+  idpCopyActions.style.display = "none";
+  setAlert(idpAlert, "loading", "Checking IDP Code from Google Sheet...");
+
+  try {
+    const rows = parseCSVRows(await fetchWithRetry(IDP_SHEET_API_URL + "&_t=" + Date.now()));
+    const target = code.toLowerCase();
+    let match = null;
+    for (let i = 0; i < rows.length; i++) {
+      const c0 = (rows[i][0] || "").trim();
+      if (c0 && c0.toLowerCase() === target) {
+        match = {
+          code: c0,
+          roomId: (rows[i][1] || "TBA").trim(),
+          password: (rows[i][2] || "TBA").trim()
+        };
+        break;
+      }
+    }
+    if (match) {
+      idpResCode.textContent = match.code;
+      idpResRoomId.textContent = match.roomId;
+      idpResPass.textContent = match.password;
+      idpResultBox.style.display = "block";
+      idpCopyActions.style.display = "grid";
+      setAlert(idpAlert, "success", "✓ IDP Verified! Room ID & Password loaded.");
+      playFeedback("success");
+    } else {
+      setAlert(idpAlert, "error", "✕ Invalid IDP Code. Please check and try again.");
+      playFeedback("error");
+    }
+  } catch (e) {
+    setAlert(idpAlert, "error", "Unable to fetch IDP sheet. Check sheet link or internet.");
+    playFeedback("error");
+  } finally {
+    verifyIdpBtn.disabled = false;
+    verifyIdpBtn.textContent = "GET IDP";
+  }
+}
+verifyIdpBtn.addEventListener("click", checkIdpCode);
+idpCodeInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkIdpCode(); } });
+$("copyIdpRoomBtn").addEventListener("click", () => {
+  copyTextSafe(idpResRoomId.textContent, () => { playFeedback("success"); showToast("Room ID copied!", "success", "📋"); });
+});
+$("copyIdpPassBtn").addEventListener("click", () => {
+  copyTextSafe(idpResPass.textContent, () => { playFeedback("success"); showToast("Password copied!", "success", "🔒"); });
+});
+
+// TRACK SEARCH
+async function searchBookingStatus() {
+  const q = trackQueryInput.value.trim();
+  if (!q) { trackQueryInput.classList.add("input-error", "shake"); setTimeout(() => trackQueryInput.classList.remove("shake"), 350); return; }
+  runTrackSearchBtn.disabled = true; runTrackSearchBtn.textContent = "...";
+  try {
+    const items = parseSlotCSV(await fetchWithRetry(SLOT_API_URL + "&_t=" + Date.now()));
+    renderSlots(items);
+    const ql = q.toLowerCase(), num = q.replace(/\D/g, ""), sNum = num ? Number(num) : null;
+    let hit = null;
+    for (let n = 1; n <= 25; n++) {
+      const f = items.find(it => Number(String(it.slot ?? "").replace(/\D/g, "")) === n);
+      const t = f ? String(f.teamName ?? "").trim() : "", st = f ? String(f.status ?? "").toLowerCase() : "";
+      if ((sNum === n && ql.length <= 7) || (t && t.toLowerCase().includes(ql))) { hit = { n, t, st }; break; }
+    }
+    if (hit) {
+      const code = "SLOT-" + String(hit.n).padStart(2, "0");
+      const pend = hit.t && (hit.st.includes("pending") || hit.t.toLowerCase().includes("pending"));
+      const book = hit.t && !pend;
+      trackResultBox.className = "track-result-box active " + (book ? "status-allotted" : pend ? "status-pending" : "");
+      trackResTitle.textContent = hit.t ? `${hit.t} — ${code}` : `${code} — Vacant`;
+      trackResBadge.className = "badge-status " + (pend ? "badge-pending" : "badge-avail");
+      trackResBadge.textContent = book ? "✓ ALLOTTED" : pend ? "⏳ PENDING" : "VACANT";
+      trackResMeta.textContent = book ? `Confirmed in ${code}.` : pend ? "Pending UTR verification." : "Slot is open for booking.";
+      playFeedback("success");
+    } else {
+      trackResultBox.className = "track-result-box active status-notfound";
+      trackResTitle.textContent = `No Record: "${q}"`; trackResBadge.className = "badge-status badge-booked"; trackResBadge.textContent = "NOT FOUND";
+      trackResMeta.textContent = "Not listed yet. Check spelling or wait for admin approval."; playFeedback("error");
+    }
+  } catch (e) { trackResTitle.textContent = "Offline"; }
+  finally { runTrackSearchBtn.disabled = false; runTrackSearchBtn.textContent = "CHECK"; }
+}
+runTrackSearchBtn.addEventListener("click", searchBookingStatus);
+
+// MODALS
+$("openMoreMenuBtn").addEventListener("click", () => { moreMenuModal.classList.add("active"); syncBodyScrollLock(); playFeedback("tap"); });
+$("closeMoreMenuBtn").addEventListener("click", () => { moreMenuModal.classList.remove("active"); syncBodyScrollLock(); });
+moreMenuModal.addEventListener("click", e => { if (e.target === moreMenuModal) { moreMenuModal.classList.remove("active"); syncBodyScrollLock(); } });
+
+$("openRulesBtn").addEventListener("click", () => { moreMenuModal.classList.remove("active"); rulesModal.classList.add("active"); syncBodyScrollLock(); });
+$("closeRulesBtn").addEventListener("click", () => { rulesModal.classList.remove("active"); syncBodyScrollLock(); });
+rulesModal.addEventListener("click", e => { if (e.target === rulesModal) { rulesModal.classList.remove("active"); syncBodyScrollLock(); } });
+
+$("openFullQrBtn").addEventListener("click", () => { qrFullImage.src = qrImage.src; qrFullModal.classList.add("active"); syncBodyScrollLock(); });
+$("qrTapBox").addEventListener("click", () => { qrFullImage.src = qrImage.src; qrFullModal.classList.add("active"); syncBodyScrollLock(); });
+$("qrBackBottomBtn").addEventListener("click", () => { qrFullModal.classList.remove("active"); syncBodyScrollLock(); });
+
+openSlotPickerBtn.addEventListener("click", () => { slotPickerModal.classList.add("active"); syncBodyScrollLock(); if (!cachedSlotItems.length) loadSlots(); });
+$("closeSlotPickerBtn").addEventListener("click", () => { slotPickerModal.classList.remove("active"); syncBodyScrollLock(); });
+slotPickerModal.addEventListener("click", e => { if (e.target === slotPickerModal) { slotPickerModal.classList.remove("active"); syncBodyScrollLock(); } });
+
+successModal.addEventListener("click", e => { if (e.target === successModal) { successModal.classList.remove("active"); syncBodyScrollLock(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllOverlays(); });
+
+function selectPreferredSlot(slotNum) {
+  preferredSlotNumber = slotNum;
+  updateSelectedSlotUI();
+  saveDraftForm();
+  playFeedback("success");
+  showToast(slotNum ? `Locked SLOT-${String(slotNum).padStart(2, "0")}` : "Auto-Allot selected", "success", "🎯");
+}
+
+function updateSelectedSlotUI() {
+  if (preferredSlotNumber) {
+    slotSelectorValue.textContent = `✓ SLOT-${String(preferredSlotNumber).padStart(2, "0")} Selected`;
+    openSlotPickerBtn.classList.add("has-slot");
+  } else {
+    slotSelectorValue.textContent = "Auto-Allot (Next Vacant)";
+    openSlotPickerBtn.classList.remove("has-slot");
+  }
+}
+
+toggleSubBtn.addEventListener("click", () => {
+  const open = subPlayerWrap.classList.toggle("active");
+  toggleSubBtn.textContent = open ? "− Remove Substitute (P5)" : "+ Add 5th Substitute Player (P5 — Optional)";
+  if (!open) { player5Input.value = ""; saveDraftForm(); }
+});
+
+function setRosterMode(mode) {
+  rosterMode = (mode === "solo" || mode === "duo" || mode === "squad") ? mode : "squad";
+  rosterModeGroup.querySelectorAll(".mode-choice").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-mode") === rosterMode);
+  });
+  const playersGrid = $("playersGrid");
+  if (playersGrid) playersGrid.classList.toggle("mode-solo", rosterMode === "solo");
+  const showP2 = rosterMode === "duo" || rosterMode === "squad";
+  const showP3P4 = rosterMode === "squad";
+  player2Wrap.classList.toggle("is-hidden", !showP2);
+  player3Wrap.classList.toggle("is-hidden", !showP3P4);
+  player4Wrap.classList.toggle("is-hidden", !showP3P4);
+  $("player2").required = showP2;
+  $("player3").required = showP3P4;
+  $("player4").required = showP3P4;
+  toggleSubBtn.style.display = showP3P4 ? "block" : "none";
+  if (!showP3P4) {
+    subPlayerWrap.classList.remove("active");
+    toggleSubBtn.textContent = "+ Add 5th Substitute Player (P5 — Optional)";
+  }
+}
+
+rosterModeGroup.querySelectorAll(".mode-choice").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setRosterMode(btn.getAttribute("data-mode"));
+    saveDraftForm();
+    playFeedback("tap");
+  });
+});
+
+// LOGIN / LOGOUT
+function unlockPortal(code) {
+  verifiedBookingCode = code;
+  sessionStorage.setItem("FG_verified_code", code);
+  if (appSettings.rememberCode) localStorage.setItem("FG_saved_code_persist", code);
+  loginCard.style.display = "none"; portalWrapper.style.display = "flex"; logoutBtn.style.display = "inline-flex";
+  appBottomNav.classList.add("visible"); appContent.classList.remove("auth-centered"); appContent.classList.add("is-logged-in");
+  bookingContactRibbon.style.display = "none";
+  activeCodeBadge.textContent = "✓ Code: " + code;
+  syncAnnouncementVisibility();
+  if (appSettings.defaultTier) { tournamentTierSelect.value = appSettings.defaultTier; syncTierUI(); }
+  restoreDraftForm(); checkSavedReceiptRecovery(); manageAutoSyncTimer();
+  showScreen("details"); loadSlots(); loadPaymentQrFromSheet();
+}
+
+function lockPortal() {
+  verifiedBookingCode = ""; preferredSlotNumber = null;
+  sessionStorage.removeItem("FG_verified_code"); localStorage.removeItem("FG_saved_code_persist");
+  if (autoSyncIntervalId) { clearInterval(autoSyncIntervalId); autoSyncIntervalId = null; }
+  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  portalWrapper.style.display = "none"; logoutBtn.style.display = "none"; appBottomNav.classList.remove("visible");
+  appContent.classList.remove("is-logged-in"); appContent.classList.add("auth-centered");
+  loginCard.style.display = "block"; bookingCodeInput.value = ""; bookingContactRibbon.style.display = "flex";
+  draftFieldIds.forEach(id => { const el = $(id); if (el) { el.value = ""; el.classList.remove("input-error"); } });
+  setRosterMode("squad");
+  subPlayerWrap.classList.remove("active");
+  toggleSubBtn.textContent = "+ Add 5th Substitute Player (P5 — Optional)";
+  paymentCheckbox.checked = false;
+  updatePaymentButtonState();
+  updateSelectedSlotUI();
+  setAlert(loginAlert, "", ""); setAlert(formAlert, "", ""); setAlert(paymentAlert, "", "");
+  setBottomNavActive("navHomeBtn");
+  syncAnnouncementVisibility(); loadAnnouncementFromSheet();
+}
+
+loginForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = bookingCodeInput.value.trim();
+  if (!code) { setAlert(loginAlert, "error", "Enter a valid Booking Code."); bookingCodeInput.classList.add("shake"); setTimeout(() => bookingCodeInput.classList.remove("shake"), 350); return; }
+  verifyLoginBtn.disabled = true; setAlert(loginAlert, "loading", "Verifying code...");
+  try {
+    const rows = parseCSVRows(await fetchWithRetry(LOGIN_CODES_API_URL + "&_t=" + Date.now()));
+    const valid = new Set();
+    rows.forEach(r => r.slice(0, 3).forEach(c => { const v = (c || "").trim().toLowerCase(); if (v && !["code", "booking code", "slot"].includes(v)) valid.add(v); }));
+    if (valid.has(code.toLowerCase())) { playFeedback("success"); unlockPortal(code); }
+    else { setAlert(loginAlert, "error", "✕ Invalid Booking Code."); playFeedback("error"); }
+  } catch (err) { setAlert(loginAlert, "error", "Network error. Try again."); }
+  finally { verifyLoginBtn.disabled = false; }
+});
+logoutBtn.addEventListener("click", () => { lockPortal(); showToast("Logged out", "info", "🔒"); });
+
+// DRAFT & FORM
+function saveDraftForm() {
+  const d = { preferredSlotNumber, tournamentTier: tournamentTierSelect.value, rosterMode };
+  draftFieldIds.forEach(id => { const el = $(id); if (el) d[id] = el.value; });
+  sessionStorage.setItem("FG_form_draft", JSON.stringify(d));
+}
+function restoreDraftForm() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem("FG_form_draft") || "null"); if (!d) return;
+    if (d.rosterMode) setRosterMode(d.rosterMode);
+    if (d.tournamentTier) { tournamentTierSelect.value = d.tournamentTier; syncTierUI(); }
+    draftFieldIds.forEach(id => { const el = $(id); if (el && d[id]) el.value = d[id]; });
+    if (rosterMode === "squad" && d.player5) subPlayerWrap.classList.add("active");
+    if (d.preferredSlotNumber) { preferredSlotNumber = Number(d.preferredSlotNumber); updateSelectedSlotUI(); }
+    updatePaymentButtonState();
+  } catch (e) {}
+}
+$("whatsappNumber").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); saveDraftForm(); });
+$("captainUid").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 12); saveDraftForm(); });
+utrInput.addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 12); updatePaymentButtonState(); saveDraftForm(); });
+draftFieldIds.forEach(id => { const el = $(id); if (el) el.addEventListener("input", saveDraftForm); });
+
+function getDetails() {
+  const isDuo = rosterMode === "duo" || rosterMode === "squad";
+  const isSquad = rosterMode === "squad";
+  return {
+    appId: applicationId, code: verifiedBookingCode, tier: tournamentTierSelect.value,
+    mode: rosterMode.toUpperCase(),
+    slotText: preferredSlotNumber ? `SLOT-${String(preferredSlotNumber).padStart(2, "0")}` : "Auto-Allot (Next Vacant)",
+    team: $("teamName").value.trim(), phone: $("whatsappNumber").value.trim(),
+    uid: $("captainUid").value.trim() || "N/A", utr: utrInput.value.trim(),
+    players: [
+      $("player1").value.trim(),
+      isDuo ? $("player2").value.trim() : "N/A",
+      isSquad ? $("player3").value.trim() : "N/A",
+      isSquad ? $("player4").value.trim() : "N/A",
+      isSquad ? ($("player5").value.trim() || "None") : "N/A"
+    ]
+  };
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault(); setAlert(formAlert, "", "");
+  const d = getDetails();
+  const missingP = !d.players[0]
+    || ((rosterMode === "duo" || rosterMode === "squad") && !d.players[1])
+    || (rosterMode === "squad" && (!d.players[2] || !d.players[3]));
+  if (!d.team || !d.phone || missingP) {
+    setAlert(formAlert, "error", "Fill all mandatory fields (*)."); playFeedback("error"); return;
+  }
+  if (!/^[6-9][0-9]{9}$/.test(d.phone)) { setAlert(formAlert, "error", "Enter a valid 10-digit mobile number."); playFeedback("error"); return; }
+  saveDraftForm(); syncTierUI(); playFeedback("success"); showScreen("payment");
+});
+
+function updatePaymentButtonState() {
+  const ready = paymentCheckbox.checked && /^[0-9]{12}$/.test(utrInput.value.trim());
+  continueBooking.disabled = !ready;
+  paymentStatus.classList.toggle("ready", ready);
+  paymentStatus.textContent = ready ? "✓ Ready: 12-Digit UTR & Declaration Verified." : "Status: Enter 12-digit UTR & tick declaration box.";
+}
+paymentCheckbox.addEventListener("change", () => { playFeedback("tap"); updatePaymentButtonState(); });
+
+function populateSummarySheet(d) {
+  $("summaryAppId").textContent = d.appId; $("summaryCode").textContent = d.code || verifiedBookingCode;
+  $("summaryTier").textContent = d.tier; $("summarySlot").textContent = d.slotText;
+  $("summaryTeam").textContent = d.team; $("summaryPhone").textContent = d.phone + (d.uid !== "N/A" ? ` (UID: ${d.uid})` : "");
+  $("summaryP1").textContent = d.players[0]; $("summaryP2").textContent = d.players[1];
+  $("summaryP3").textContent = d.players[2]; $("summaryP4").textContent = d.players[3];
+  $("summaryP5").textContent = d.players[4]; $("summaryUtr").textContent = d.utr + " (✓ Declared)";
+}
+
+continueBooking.addEventListener("click", () => {
+  const d = getDetails();
+  localStorage.setItem("FG_last_submission", JSON.stringify(d));
+  checkSavedReceiptRecovery(); populateSummarySheet(d); playFeedback("success"); showScreen("booking");
+});
+$("backDetails").addEventListener("click", () => showScreen("details"));
+$("backPayment").addEventListener("click", () => showScreen("payment"));
+
+function checkSavedReceiptRecovery() {
+  try {
+    const s = JSON.parse(localStorage.getItem("FG_last_submission") || "null");
+    if (s && s.team && s.utr) { savedReceiptLabel.textContent = `📄 Saved: ${s.team}`; savedReceiptBar.classList.add("active"); }
+    else savedReceiptBar.classList.remove("active");
+  } catch (e) { savedReceiptBar.classList.remove("active"); }
+}
+$("restoreReceiptBtn").addEventListener("click", () => {
+  const s = JSON.parse(localStorage.getItem("FG_last_submission") || "{}");
+  if (!s.team) return;
+  populateSummarySheet(s); showScreen("booking");
+});
+
+// E-RECEIPT PNG (GLACIER STYLED)
+function generateAndDownloadReceipt() {
+  const d = getDetails();
+  const canvas = document.createElement("canvas");
+  canvas.width = 800; canvas.height = 980;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#040d1b"; ctx.fillRect(0, 0, 800, 980);
+  const g = ctx.createLinearGradient(0, 0, 800, 140);
+  g.addColorStop(0, "#0284c7"); g.addColorStop(1, "#22d3ee");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 130);
+  ctx.fillStyle = "#fff"; ctx.font = "bold 30px sans-serif"; ctx.fillText("FG ESPORTS • GLACIER E-RECEIPT", 36, 68);
+  ctx.font = "16px sans-serif"; ctx.fillText(`APP ID: ${d.appId}  |  CODE: ${d.code}`, 36, 102);
+
+  const rows = [
+    ["Tournament Tier", d.tier], ["Preferred Slot", d.slotText], ["Squad Name", d.team],
+    ["Captain Contact", d.phone], ["Captain UID", d.uid],
+    ["Player 1 (IGL)", d.players[0]], ["Player 2", d.players[1]], ["Player 3", d.players[2]],
+    ["Player 4", d.players[3]], ["Player 5 (Sub)", d.players[4]], ["12-Digit UTR", d.utr]
+  ];
+  let y = 175;
+  rows.forEach((r, i) => {
+    ctx.fillStyle = i % 2 === 0 ? "rgba(56,189,248,0.12)" : "rgba(255,255,255,0.04)";
+    ctx.fillRect(36, y, 728, 56);
+    ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 16px sans-serif"; ctx.fillText(r[0], 56, y + 34);
+    ctx.fillStyle = "#f0f9ff"; ctx.font = "bold 17px sans-serif"; ctx.fillText(String(r[1]).slice(0, 38), 320, y + 34);
+    y += 64;
+  });
+  ctx.fillStyle = "#34d399"; ctx.font = "bold 18px sans-serif";
+  ctx.fillText("✓ PROVISIONAL E-SLIP — ATTACH SCREENSHOT ON WHATSAPP", 36, 920);
+  const a = document.createElement("a");
+  a.download = `FG_ESPORTS_${(d.team || "Squad").replace(/[^a-z0-9]/gi, "_")}.png`;
+  a.href = canvas.toDataURL("image/png"); a.click();
+  playFeedback("success"); showToast("E-Receipt PNG downloaded!", "success", "⬇");
+}
+$("downloadReceiptBtn").addEventListener("click", generateAndDownloadReceipt);
+$("modalReceiptBtn").addEventListener("click", generateAndDownloadReceipt);
+
+$("sendWhatsApp").addEventListener("click", () => {
+  const d = getDetails();
+  generatedWhatsappMessage = `*FG ESPORTS • GLACIER ARENA*\nApp ID: ${d.appId}\nCode: ${d.code}\nTier: ${d.tier}\nMode: ${d.mode}\nSlot: ${d.slotText}\nTeam: ${d.team}\nPhone: ${d.phone}\nUID: ${d.uid}\nP1: ${d.players[0]}\nP2: ${d.players[1]}\nP3: ${d.players[2]}\nP4: ${d.players[3]}\nP5: ${d.players[4]}\nUTR: ${d.utr}\n\nPayment screenshot attached.`;
+  openWhatsAppLink.href = `https://api.whatsapp.com/send?phone=${ADMIN_WHATSAPP}&text=${encodeURIComponent(generatedWhatsappMessage)}`;
+  successModal.classList.add("active"); syncBodyScrollLock(); playFeedback("success");
+});
+copyMsgBtn.addEventListener("click", () => copyTextSafe(generatedWhatsappMessage, () => { copyStatus.textContent = "✓ Copied!"; playFeedback("success"); }));
+$("closeModal").addEventListener("click", () => { successModal.classList.remove("active"); syncBodyScrollLock(); });
+
+// SLOTS
+function parseSlotCSV(text) {
+  const rows = parseCSVRows(text); if (!rows.length) return [];
+  const h = rows[0].map(x => x.toLowerCase());
+  const hasH = h.some(x => x.includes("slot") || x.includes("team") || x.includes("name"));
+  return rows.slice(hasH ? 1 : 0).map((c, idx) => ({ slot: c[0] || idx + 1, teamName: c[1] || "", status: c[2] || "" }));
+}
+
+function renderSlots(items) {
+  cachedSlotItems = Array.isArray(items) ? items : [];
+  occupiedSlotsSet.clear(); allottedTeamNamesSet.clear();
+  const byNum = new Map();
+  cachedSlotItems.forEach(it => { const n = Number(String(it.slot ?? "").replace(/\D/g, "")); if (n >= 1 && n <= 25) byNum.set(n, { team: String(it.teamName ?? "").trim(), status: String(it.status ?? "").toLowerCase() }); });
+  const q = (slotSearchInput.value || "").toLowerCase(), flt = slotStatusFilter.value;
+  slotList.innerHTML = ""; slotPickerList.innerHTML = "";
+
+  const auto = document.createElement("div");
+  auto.className = "picker-item" + (preferredSlotNumber === null ? " selected" : "");
+  auto.innerHTML = `<div><div class="picker-item-title">⚡ Auto-Allot</div><div class="picker-item-sub">Next vacant slot</div></div><span class="badge-status badge-avail">DEFAULT</span>`;
+  auto.onclick = () => { selectPreferredSlot(null); slotPickerModal.classList.remove("active"); syncBodyScrollLock(); };
+  slotPickerList.appendChild(auto);
+
+  let occ = 0;
+  for (let n = 1; n <= 25; n++) {
+    const e = byNum.get(n) || { team: "", status: "" };
+    const pend = Boolean(e.team) && (e.status.includes("pending") || e.team.toLowerCase().includes("pending"));
+    const book = Boolean(e.team) && !pend, vac = !book && !pend;
+    if (!vac) { occ++; occupiedSlotsSet.add(n); allottedTeamNamesSet.add(e.team.toLowerCase()); }
+
+    const pi = document.createElement("div");
+    pi.className = "picker-item" + (vac ? "" : " disabled") + (preferredSlotNumber === n ? " selected" : "");
+    pi.innerHTML = `<div><div class="picker-item-title">SLOT-${String(n).padStart(2, "0")}</div><div class="picker-item-sub">${vac ? "Tap to lock" : e.team}</div></div><span class="badge-status ${book ? "badge-booked" : pend ? "badge-pending" : "badge-avail"}">${book ? "ALLOTTED" : pend ? "PENDING" : "VACANT"}</span>`;
+    if (vac) pi.onclick = () => { selectPreferredSlot(n); slotPickerModal.classList.remove("active"); syncBodyScrollLock(); };
+    slotPickerList.appendChild(pi);
+
+    const lbl = "slot-" + String(n).padStart(2, "0");
+    if ((q && !lbl.includes(q) && !e.team.toLowerCase().includes(q)) || (flt === "vacant" && !vac) || (flt === "booked" && vac)) continue;
+    const tr = document.createElement("tr");
+    if (vac) { tr.className = "vacant-row"; tr.onclick = () => { selectPreferredSlot(n); showScreen("details"); }; }
+    tr.innerHTML = `<td class="slot-id-cell">${lbl.toUpperCase()}</td><td class="slot-team-cell ${vac ? "empty" : ""}">${e.team || "Tap to Select"}</td><td style="text-align:right"><span class="badge-status ${book ? "badge-booked" : pend ? "badge-pending" : "badge-avail"}">${book ? "ALLOTTED" : pend ? "PENDING" : "VACANT"}</span></td>`;
+    slotList.appendChild(tr);
+  }
+  const avail = 25 - occ;
+  capacityBadge.textContent = `${avail} Vacant / 25`;
+  pickerModalCount.textContent = `${avail} Vacant`;
+  slotCount.textContent = `${occ}/25 FILLED`;
+  slotMessage.textContent = `● Live Synced · Tap any VACANT row to select.`;
+  quotaFullBanner.classList.toggle("active", occ >= 25);
+  proceedToPayBtn.disabled = occ >= 25;
+}
+
+slotSearchInput.addEventListener("input", () => renderSlots(cachedSlotItems));
+slotStatusFilter.addEventListener("change", () => renderSlots(cachedSlotItems));
+
+async function loadSlots(silent = false) {
+  if (isFetchingSlots) return;
+  isFetchingSlots = true;
+  if (!silent) { refreshIcon.classList.add("spin-icon"); refreshBtnText.textContent = "SYNCING..."; }
+  try { renderSlots(parseSlotCSV(await fetchWithRetry(SLOT_API_URL + "&_t=" + Date.now()))); }
+  catch (e) { if (!silent) slotMessage.textContent = "Unable to sync slots."; }
+  finally { isFetchingSlots = false; refreshIcon.classList.remove("spin-icon"); refreshBtnText.textContent = "SYNC LIVE SLOTS"; }
+}
+
+openSlotsBtn.addEventListener("click", () => {
+  if (!verifiedBookingCode) { showToast("Enter Booking Code first!", "warn", "🔒"); return; }
+  showScreen(screens.slots.classList.contains("active") ? (lastFormScreen || "details") : "slots");
+  loadSlots();
+});
+refreshSlotsBtn.addEventListener("click", () => { playFeedback("tap"); loadSlots(); });
+$("backFromSlots").addEventListener("click", () => showScreen(lastFormScreen || "details"));
+
+// INIT
+applyAppSettings(); applyLanguage(currentLang); syncTierUI();
+const savedCode = sessionStorage.getItem("FG_verified_code") || (appSettings.rememberCode ? localStorage.getItem("FG_saved_code_persist") : "");
+if (savedCode) unlockPortal(savedCode);
+else { syncAnnouncementVisibility(); loadAnnouncementFromSheet(); }
+</script>
 </body>
 </html>
