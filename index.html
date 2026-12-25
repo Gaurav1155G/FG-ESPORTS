@@ -37,6 +37,10 @@ html[data-theme="glacier"] {
   --ice-white: #f0f9ff;
   --accent: #22d3ee;
   --accent-warm: #f97316;
+  --gold: #fbbf24;
+  --gold-bright: #fde047;
+  --gold-bg: rgba(251, 191, 36, 0.16);
+  --gold-border: rgba(251, 191, 36, 0.5);
   --green: #34d399;
   --green-bg: rgba(16, 185, 129, 0.15);
   --amber: #fbbf24;
@@ -71,6 +75,10 @@ html[data-theme="frost"] {
   --primary-deep: #0369a1;
   --primary-glow: rgba(2, 132, 199, 0.28);
   --accent: #0891b2;
+  --gold: #d97706;
+  --gold-bright: #b45309;
+  --gold-bg: rgba(245, 158, 11, 0.16);
+  --gold-border: rgba(217, 119, 6, 0.45);
   --text-main: #0c2340;
   --text-sub: #335c81;
   --text-dim: #64748b;
@@ -339,25 +347,39 @@ html[data-compact="true"] select { height: 40px; }
   margin-top: 1px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .lang-pill-btn {
   background: rgba(56, 189, 248, 0.14);
   border: 1px solid var(--glass-border-strong);
   color: var(--text-main);
   height: 34px;
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   white-space: nowrap;
   transition: transform 0.14s ease, background 0.2s ease;
 }
 
+.lang-pill-btn.gold-pill {
+  background: var(--gold-bg);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+}
+
 .lang-pill-btn:active { transform: scale(0.94); }
 .lang-pill-btn:hover { background: rgba(56, 189, 248, 0.24); }
+.lang-pill-btn.gold-pill:hover { background: rgba(251, 191, 36, 0.26); }
 
 /* GLACIER CONTACT RIBBON (PILL) */
 .app-live-ribbon {
@@ -489,6 +511,12 @@ html[data-compact="true"] select { height: 40px; }
   white-space: nowrap;
 }
 
+.ice-pill.gold {
+  background: var(--gold-bg);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+}
+
 .section-hint {
   font-size: 12px;
   color: var(--text-sub);
@@ -570,9 +598,7 @@ html[data-compact="true"] select { height: 40px; }
   border-radius: 14px;
   margin-bottom: 10px;
 }
-#loginCard.login-compact .hero-crystal-icon {
-  display: none;
-}
+#loginCard.login-compact .hero-crystal-icon { display: none; }
 #loginCard.login-compact .hero-badge {
   font-size: 8.5px;
   padding: 2px 8px;
@@ -586,13 +612,8 @@ html[data-compact="true"] select { height: 40px; }
   font-size: 10.5px;
   line-height: 1.35;
 }
-#loginCard.login-compact .field {
-  margin-bottom: 9px;
-}
-#loginCard.login-compact label {
-  font-size: 10px;
-  margin-bottom: 4px;
-}
+#loginCard.login-compact .field { margin-bottom: 9px; }
+#loginCard.login-compact label { font-size: 10px; margin-bottom: 4px; }
 #loginCard.login-compact .code-input-wrap input {
   height: 42px;
   font-size: 12.5px;
@@ -603,9 +624,7 @@ html[data-compact="true"] select { height: 40px; }
   font-size: 12px;
   border-radius: 13px;
 }
-#loginCard.login-compact .info-note {
-  display: none;
-}
+#loginCard.login-compact .info-note { display: none; }
 
 .hero-banner {
   background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.08));
@@ -733,7 +752,7 @@ input::placeholder { color: var(--text-dim); }
   pointer-events: none;
 }
 
-/* STEP INDICATOR BAR (NEW FOR GLACIER UI) */
+/* STEP INDICATOR BAR */
 .step-bar {
   display: none;
   grid-template-columns: repeat(3, 1fr);
@@ -1267,6 +1286,120 @@ input::placeholder { color: var(--text-dim); }
 .slot-team-cell { font-weight: 700; color: var(--text-main); }
 .slot-team-cell.empty { color: var(--green); font-weight: 600; }
 
+/* =========================================================
+   LEADERBOARD TABLE — TOP 3 GOLD RANK STYLING
+   ========================================================= */
+.lb-table thead th {
+  text-align: center;
+  padding: 10px 8px;
+  color: var(--gold-bright);
+  background: var(--glass-bg-strong);
+}
+.lb-table thead th:nth-child(2) { text-align: left; }
+.lb-table td {
+  padding: 11px 8px;
+  border-top: 1px solid var(--glass-border);
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.lb-table td:nth-child(2) { text-align: left; }
+
+.lb-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--glass-border);
+  color: var(--text-sub);
+}
+
+.lb-table tbody tr.lb-top-3 {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08));
+}
+.lb-table tbody tr.lb-top-3 td {
+  color: var(--gold-bright);
+  border-top-color: var(--gold-border);
+}
+.lb-table tbody tr.lb-top-3 .lb-rank-badge {
+  background: linear-gradient(135deg, #f59e0b, #fde047);
+  color: #1f1300;
+  border: 1px solid #fef08a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+.lb-stat-wins { color: var(--green); }
+.lb-table tbody tr.lb-top-3 .lb-stat-wins { color: var(--gold-bright); }
+.lb-stat-kills { color: var(--accent); }
+.lb-table tbody tr.lb-top-3 .lb-stat-kills { color: var(--gold-bright); }
+
+/* FULL-SCREEN LEADERBOARD OVERLAY */
+.lb-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background:
+    radial-gradient(circle at 12% 8%, var(--aurora-1) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, var(--aurora-2) 0%, transparent 42%),
+    var(--app-bg);
+  color: var(--text-main);
+  display: none;
+  flex-direction: column;
+  padding: calc(10px + var(--safe-top)) 0 calc(14px + var(--safe-bottom));
+}
+.lb-fullscreen-overlay.active { display: flex; }
+.lb-fs-topbar {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.lb-fs-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lb-fs-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lb-fs-body .slot-table-wrap {
+  max-height: none;
+  flex: 1;
+  margin-bottom: 0;
+}
+.lb-fs-bottombar {
+  padding: 10px 14px 0;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+}
+.lb-fs-bottombar .btn { margin-top: 0; }
+
 .badge-status {
   display: inline-block;
   font-size: 9.5px;
@@ -1320,12 +1453,8 @@ input::placeholder { color: var(--text-dim); }
   cursor: pointer;
   transition: background 0.18s ease;
 }
-.settings-item-clickable:hover {
-  background: rgba(56, 189, 248, 0.1);
-}
-.settings-item-clickable:active {
-  background: rgba(56, 189, 248, 0.18);
-}
+.settings-item-clickable:hover { background: rgba(56, 189, 248, 0.1); }
+.settings-item-clickable:active { background: rgba(56, 189, 248, 0.18); }
 .settings-item-info { flex: 1; min-width: 0; }
 .settings-item-title { font-size: 12.5px; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
 .settings-item-desc { font-size: 10.5px; color: var(--text-sub); opacity: 0.8; line-height: 1.35; }
@@ -1433,9 +1562,7 @@ input::placeholder { color: var(--text-dim); }
   color: var(--text-main);
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
 }
-.player.is-hidden {
-  display: none;
-}
+.player.is-hidden { display: none; }
 
 .switch-wrap { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
 .switch-wrap input { opacity: 0; width: 0; height: 0; }
@@ -1664,7 +1791,10 @@ input::placeholder { color: var(--text-dim); }
         </div>
       </div>
 
-      <button class="lang-pill-btn" id="openIdpBtn" type="button">🔑 IDP</button>
+      <div class="header-actions">
+        <button class="lang-pill-btn gold-pill" id="openLeaderboardBtn" type="button">🏆 Top Rank</button>
+        <button class="lang-pill-btn" id="openIdpBtn" type="button">🔑 IDP</button>
+      </div>
     </header>
 
     <div class="app-live-ribbon" id="bookingContactRibbon">
@@ -1816,7 +1946,7 @@ input::placeholder { color: var(--text-dim); }
         </div>
       </div>
 
-      <!-- NEW: DEVELOPER OPTION -->
+      <!-- DEVELOPER OPTION -->
       <div class="settings-group">
         <div class="settings-group-header">👨‍💻 Developer &amp; About</div>
         <div class="settings-item settings-item-clickable" id="openDeveloperBtn" role="button" tabindex="0">
@@ -1831,7 +1961,7 @@ input::placeholder { color: var(--text-dim); }
       <button type="button" class="btn btn-ghost" id="closeSettingsBtn" style="margin-top:0;">← Back to App</button>
     </section>
 
-    <!-- NEW: DEVELOPER OPTION SCREEN -->
+    <!-- DEVELOPER OPTION SCREEN -->
     <section class="glass-card" id="developerCard" style="display:none;">
       <div class="card-header-row">
         <div class="card-title">👨‍💻 Developer Option</div>
@@ -1879,7 +2009,7 @@ input::placeholder { color: var(--text-dim); }
       <button type="button" class="btn btn-ghost" id="closeDeveloperBtn">← Back to Settings</button>
     </section>
 
-    <!-- NEW: IDP (ROOM ID & PASSWORD) VIEW -->
+    <!-- IDP (ROOM ID & PASSWORD) VIEW -->
     <section class="glass-card" id="idpCard" style="display:none;">
       <div class="card-header-row">
         <div class="card-title">🔑 Room ID &amp; Password</div>
@@ -2254,6 +2384,46 @@ input::placeholder { color: var(--text-dim); }
   </div>
 </div>
 
+<!-- FULL-SCREEN TOP RANK LEADERBOARD -->
+<div class="lb-fullscreen-overlay" id="leaderboardCard" role="dialog" aria-label="Top Rank Leaderboard">
+  <div class="lb-fs-topbar">
+    <div class="lb-fs-title">🏆 Top Rank Leaderboard</div>
+    <span class="ice-pill gold" id="lbCountBadge">LIVE</span>
+  </div>
+  <div class="lb-fs-body">
+    <div class="slot-filter-bar" style="margin-bottom:0;">
+      <input type="text" id="lbSearchInput" placeholder="Search player name...">
+    </div>
+    <div class="slot-table-wrap">
+      <table class="slot-table lb-table">
+        <thead>
+          <tr>
+            <th>🏆 Rank</th>
+            <th>Player Name</th>
+            <th>Total Wins</th>
+            <th>Total Kills</th>
+          </tr>
+        </thead>
+        <tbody id="lbTableBody">
+          <tr>
+            <td colspan="4" style="text-align:center; padding:18px; color:var(--text-sub);">Loading leaderboard...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slot-message" id="lbMessage">Fetching live leaderboard from Google Sheet...</div>
+  </div>
+  <div class="lb-fs-bottombar">
+    <button type="button" class="btn" id="refreshLeaderboardBtn" style="flex:1;">
+      <svg id="lbRefreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+      <span id="lbRefreshBtnText">SYNC</span>
+    </button>
+    <button type="button" class="btn btn-ghost" id="closeLeaderboardBtn" style="flex:1;">← BACK</button>
+  </div>
+</div>
+
 <div class="modal-overlay" id="successModal">
   <div class="bottom-sheet">
     <div class="sheet-handle"></div>
@@ -2311,8 +2481,9 @@ const LOGIN_CODES_API_URL = "https://docs.google.com/spreadsheets/d/1LgTQYkjmwG_
 const SLOT_API_URL = "https://docs.google.com/spreadsheets/d/1BqtcZpYSSA6RaNzcPP-oRjgHs7782-zhDOL_5xN8iWo/export?format=csv";
 const QR_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1ZmVrEp8EJnUXg6N816UtvsNhPgH46t0qqiz60drPPkE/export?format=csv";
 const ANNOUNCEMENT_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1pzv7uaaDrXXlLuhNHAwUBra2BYPzvtbyTVOzpSjm2As/export?format=csv";
-// Google Sheet CSV URL (Columns: IDP Code, Room ID, Password)
 const IDP_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1eQemOvs4oTdXbUO_2-GTTWbliTA9KPIFj4bYdfam9vY/export?format=csv";
+// NEW: Google Sheet CSV URL for Leaderboard (Rank, Player Name, Total Wins, Total Kills)
+const LEADERBOARD_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1808oy_9I3bLApoOBBHYYWbotOZI8d8HE5z_rbGFZRUM/export?format=csv";
 const DEFAULT_QR_IMAGE = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
 
 let verifiedBookingCode = "";
@@ -2321,6 +2492,8 @@ let lastFormScreen = "details";
 let isFetchingSlots = false;
 let isFetchingQr = false;
 let isFetchingAnnouncement = false;
+let isFetchingLeaderboard = false;
+let cachedLeaderboardRows = [];
 let preferredSlotNumber = null;
 let occupiedSlotsSet = new Set();
 let allottedTeamNamesSet = new Set();
@@ -2410,7 +2583,7 @@ const appContent = $("appContent"), appBottomNav = $("appBottomNav");
 const announcementBanner = $("announcementBanner"), announcementPosterWrap = $("announcementPosterWrap");
 const announcementPosterImg = $("announcementPosterImg"), announcementLinkBtn = $("announcementLinkBtn");
 const loginCard = $("loginCard"), portalWrapper = $("portalWrapper");
-const trackStatusCard = $("trackStatusCard"), settingsCard = $("settingsCard"), developerCard = $("developerCard"), idpCard = $("idpCard");
+const trackStatusCard = $("trackStatusCard"), settingsCard = $("settingsCard"), developerCard = $("developerCard"), idpCard = $("idpCard"), leaderboardCard = $("leaderboardCard");
 const loginForm = $("loginForm"), bookingCodeInput = $("bookingCodeInput");
 const loginAlert = $("loginAlert"), formAlert = $("formAlert"), paymentAlert = $("paymentAlert");
 const verifyLoginBtn = $("verifyLoginBtn");
@@ -2436,6 +2609,9 @@ const successModal = $("successModal"), rulesModal = $("rulesModal"), moreMenuMo
 const openIdpBtn = $("openIdpBtn"), closeIdpBtn = $("closeIdpBtn"), idpCodeInput = $("idpCodeInput"), verifyIdpBtn = $("verifyIdpBtn");
 const idpAlert = $("idpAlert"), idpResultBox = $("idpResultBox"), idpCopyActions = $("idpCopyActions");
 const idpResCode = $("idpResCode"), idpResRoomId = $("idpResRoomId"), idpResPass = $("idpResPass");
+const openLeaderboardBtn = $("openLeaderboardBtn"), closeLeaderboardBtn = $("closeLeaderboardBtn");
+const lbTableBody = $("lbTableBody"), lbMessage = $("lbMessage"), lbCountBadge = $("lbCountBadge"), lbSearchInput = $("lbSearchInput");
+const refreshLeaderboardBtn = $("refreshLeaderboardBtn"), lbRefreshIcon = $("lbRefreshIcon"), lbRefreshBtnText = $("lbRefreshBtnText");
 const trackQueryInput = $("trackQueryInput"), runTrackSearchBtn = $("runTrackSearchBtn"), trackResultBox = $("trackResultBox");
 const trackResTitle = $("trackResTitle"), trackResBadge = $("trackResBadge"), trackResMeta = $("trackResMeta");
 const themeSelectorGroup = $("themeSelectorGroup"), optCompactMode = $("optCompactMode"), optReducedMotion = $("optReducedMotion");
@@ -2564,11 +2740,11 @@ $("settingsResetAllBtn").addEventListener("click", () => {
 });
 
 function closeAllOverlays() {
-  [slotPickerModal, successModal, rulesModal, moreMenuModal, qrFullModal].forEach(m => m.classList.remove("active"));
+  [slotPickerModal, successModal, rulesModal, moreMenuModal, qrFullModal, leaderboardCard].forEach(m => m.classList.remove("active"));
   document.body.classList.remove("modal-open");
 }
 function syncBodyScrollLock() {
-  const anyOpen = [slotPickerModal, successModal, rulesModal, moreMenuModal, qrFullModal].some(m => m.classList.contains("active"));
+  const anyOpen = [slotPickerModal, successModal, rulesModal, moreMenuModal, qrFullModal, leaderboardCard].some(m => m.classList.contains("active"));
   document.body.classList.toggle("modal-open", anyOpen);
 }
 function setBottomNavActive(tabId) {
@@ -2584,16 +2760,26 @@ function syncAnnouncementVisibility() {
   document.documentElement.classList.toggle("login-locked", isLogin);
 }
 
-function updateStepChips(name) {
-  const c1 = $("stepChip1"), c2 = $("stepChip2"), c3 = $("stepChip3");
-  c1.className = "step-chip" + (name === "details" ? " active" : " done");
-  c2.className = "step-chip" + (name === "payment" ? " active" : name === "booking" ? " done" : "");
-  c3.className = "step-chip" + (name === "booking" ? " active" : "");
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function hideStandaloneCards() {
+  settingsCard.style.display = "none";
+  developerCard.style.display = "none";
+  trackStatusCard.style.display = "none";
+  idpCard.style.display = "none";
 }
 
 function showScreen(name) {
   closeAllOverlays();
-  settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  hideStandaloneCards();
   portalWrapper.style.display = "flex"; loginCard.style.display = "none";
   appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
   Object.values(screens).forEach(s => s.classList.remove("active"));
@@ -2612,20 +2798,21 @@ function showScreen(name) {
 
 // VIEW TOGGLES
 function openSettingsView() {
-  closeAllOverlays(); settingsCard.style.display = "block"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  closeAllOverlays(); hideStandaloneCards();
+  settingsCard.style.display = "block";
   loginCard.style.display = "none"; portalWrapper.style.display = "none";
   appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
   setBottomNavActive("navSettingsBtn"); playFeedback("tap");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function closeSettingsView() {
-  settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  hideStandaloneCards();
   if (verifiedBookingCode) { portalWrapper.style.display = "flex"; setBottomNavActive(screens.slots.classList.contains("active") ? "openSlots" : "navHomeBtn"); }
   else { loginCard.style.display = "block"; appContent.classList.add("auth-centered"); setBottomNavActive("navHomeBtn"); }
   syncAnnouncementVisibility();
 }
 function openDeveloperView() {
-  closeAllOverlays(); settingsCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  closeAllOverlays(); hideStandaloneCards();
   loginCard.style.display = "none"; portalWrapper.style.display = "none";
   developerCard.style.display = "block";
   appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
@@ -2638,14 +2825,15 @@ $("openDeveloperBtn").addEventListener("click", openDeveloperView);
 $("closeDeveloperBtn").addEventListener("click", openSettingsView);
 
 function openTrackView() {
-  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; idpCard.style.display = "none"; trackStatusCard.style.display = "block";
+  closeAllOverlays(); hideStandaloneCards();
+  trackStatusCard.style.display = "block";
   loginCard.style.display = "none"; portalWrapper.style.display = "none";
   appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
   setBottomNavActive("openTrackBtn"); playFeedback("tap"); trackQueryInput.focus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function openIdpView() {
-  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none";
+  closeAllOverlays(); hideStandaloneCards();
   loginCard.style.display = "none"; portalWrapper.style.display = "none";
   idpCard.style.display = "block";
   appContent.classList.remove("auth-centered"); syncAnnouncementVisibility();
@@ -2656,10 +2844,29 @@ function openIdpView() {
 openIdpBtn.addEventListener("click", () => idpCard.style.display === "block" ? closeSettingsView() : openIdpView());
 closeIdpBtn.addEventListener("click", closeSettingsView);
 
+function openLeaderboardView() {
+  leaderboardCard.classList.add("active");
+  syncBodyScrollLock();
+  playFeedback("tap");
+  loadLeaderboard();
+}
+openLeaderboardBtn.addEventListener("click", () => {
+  if (leaderboardCard.classList.contains("active")) {
+    leaderboardCard.classList.remove("active");
+    syncBodyScrollLock();
+  } else {
+    openLeaderboardView();
+  }
+});
+closeLeaderboardBtn.addEventListener("click", () => {
+  leaderboardCard.classList.remove("active");
+  syncBodyScrollLock();
+});
+
 openTrackBtn.addEventListener("click", () => trackStatusCard.style.display === "block" ? closeSettingsView() : openTrackView());
 $("closeTrackBtn").addEventListener("click", closeSettingsView);
 navHomeBtn.addEventListener("click", () => {
-  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  closeAllOverlays(); hideStandaloneCards();
   if (verifiedBookingCode) showScreen(lastFormScreen || "details");
   else { loginCard.style.display = "block"; portalWrapper.style.display = "none"; appContent.classList.add("auth-centered"); syncAnnouncementVisibility(); }
   setBottomNavActive("navHomeBtn"); playFeedback("tap");
@@ -2799,6 +3006,77 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (i18nDict[lang][k]) el.textContent = i18nDict[lang][k]; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); if (i18nDict[lang][k]) el.innerHTML = i18nDict[lang][k]; });
 }
+
+// =========================================================
+// LEADERBOARD (GOOGLE SHEET CSV)
+// Columns: Rank, Player Name, Total Wins, Total Kills
+// =========================================================
+function renderLeaderboard(items) {
+  const q = (lbSearchInput.value || "").trim().toLowerCase();
+  const filtered = q ? items.filter(it => it.name.toLowerCase().includes(q)) : items;
+  lbTableBody.innerHTML = "";
+  if (!filtered.length) {
+    lbTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:18px; color:var(--text-sub);">${items.length ? "No matching player found." : "No leaderboard entries yet."}</td></tr>`;
+    lbCountBadge.textContent = `${items.length} PLAYERS`;
+    return;
+  }
+  filtered.forEach(item => {
+    const rankNum = Number(String(item.rank).replace(/\D/g, ""));
+    const isTop3 = rankNum >= 1 && rankNum <= 3;
+    const medal = rankNum === 1 ? "🥇 " : rankNum === 2 ? "🥈 " : rankNum === 3 ? "🥉 " : "#";
+    const tr = document.createElement("tr");
+    if (isTop3) tr.className = "lb-top-3";
+    tr.innerHTML = `
+      <td><span class="lb-rank-badge">${medal}${escapeHtml(isTop3 ? rankNum : item.rank)}</span></td>
+      <td>${escapeHtml(item.name)}</td>
+      <td class="lb-stat-wins">${escapeHtml(item.wins)}</td>
+      <td class="lb-stat-kills">${escapeHtml(item.kills)}</td>
+    `;
+    lbTableBody.appendChild(tr);
+  });
+  lbCountBadge.textContent = `${items.length} PLAYERS`;
+}
+
+async function loadLeaderboard(silent = false) {
+  if (isFetchingLeaderboard) return;
+  isFetchingLeaderboard = true;
+  if (!silent) {
+    lbRefreshIcon.classList.add("spin-icon");
+    lbRefreshBtnText.textContent = "SYNCING...";
+    lbMessage.textContent = "Fetching live leaderboard from Google Sheet...";
+  }
+  try {
+    const rows = parseCSVRows(await fetchWithRetry(LEADERBOARD_SHEET_API_URL + "&_t=" + Date.now()));
+    if (!rows.length) {
+      cachedLeaderboardRows = [];
+      renderLeaderboard([]);
+      lbMessage.textContent = "Sheet is currently empty.";
+      return;
+    }
+    const header = rows[0].map(x => (x || "").toLowerCase());
+    const hasHeader = header.some(x => x.includes("rank") || x.includes("player") || x.includes("name") || x.includes("win") || x.includes("kill"));
+    const dataRows = hasHeader ? rows.slice(1) : rows;
+    cachedLeaderboardRows = dataRows
+      .filter(r => r.some(cell => String(cell || "").trim() !== ""))
+      .map((r, idx) => ({
+        rank: (r[0] || String(idx + 1)).trim(),
+        name: (r[1] || "Player").trim(),
+        wins: (r[2] || "0").trim(),
+        kills: (r[3] || "0").trim()
+      }));
+    renderLeaderboard(cachedLeaderboardRows);
+    lbMessage.textContent = "● Live Synced · Top 3 highlighted in gold.";
+  } catch (e) {
+    lbMessage.textContent = "Unable to load leaderboard. Check sheet access or internet.";
+  } finally {
+    isFetchingLeaderboard = false;
+    lbRefreshIcon.classList.remove("spin-icon");
+    lbRefreshBtnText.textContent = "SYNC LEADERBOARD";
+  }
+}
+
+refreshLeaderboardBtn.addEventListener("click", () => { playFeedback("tap"); loadLeaderboard(); });
+lbSearchInput.addEventListener("input", () => renderLeaderboard(cachedLeaderboardRows));
 
 // IDP LOOKUP (GOOGLE SHEET)
 async function checkIdpCode() {
@@ -2988,7 +3266,7 @@ function lockPortal() {
   verifiedBookingCode = ""; preferredSlotNumber = null;
   sessionStorage.removeItem("FG_verified_code"); localStorage.removeItem("FG_saved_code_persist");
   if (autoSyncIntervalId) { clearInterval(autoSyncIntervalId); autoSyncIntervalId = null; }
-  closeAllOverlays(); settingsCard.style.display = "none"; developerCard.style.display = "none"; trackStatusCard.style.display = "none"; idpCard.style.display = "none";
+  closeAllOverlays(); hideStandaloneCards();
   portalWrapper.style.display = "none"; logoutBtn.style.display = "none"; appBottomNav.classList.remove("visible");
   appContent.classList.remove("is-logged-in"); appContent.classList.add("auth-centered");
   loginCard.style.display = "block"; bookingCodeInput.value = ""; bookingContactRibbon.style.display = "flex";
