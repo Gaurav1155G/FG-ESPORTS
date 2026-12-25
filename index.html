@@ -2482,7 +2482,6 @@ const SLOT_API_URL = "https://docs.google.com/spreadsheets/d/1BqtcZpYSSA6RaNzcPP
 const QR_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1ZmVrEp8EJnUXg6N816UtvsNhPgH46t0qqiz60drPPkE/export?format=csv";
 const ANNOUNCEMENT_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1pzv7uaaDrXXlLuhNHAwUBra2BYPzvtbyTVOzpSjm2As/export?format=csv";
 const IDP_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1eQemOvs4oTdXbUO_2-GTTWbliTA9KPIFj4bYdfam9vY/export?format=csv";
-// NEW: Google Sheet CSV URL for Leaderboard (Rank, Player Name, Total Wins, Total Kills)
 const LEADERBOARD_SHEET_API_URL = "https://docs.google.com/spreadsheets/d/1808oy_9I3bLApoOBBHYYWbotOZI8d8HE5z_rbGFZRUM/export?format=csv";
 const DEFAULT_QR_IMAGE = "https://pvtbro.carrd.co/assets/images/image01.jpg?v=efe9faee";
 
@@ -2493,6 +2492,8 @@ let isFetchingSlots = false;
 let isFetchingQr = false;
 let isFetchingAnnouncement = false;
 let isFetchingLeaderboard = false;
+let isCheckingCodeSession = false;
+let codeCheckIntervalId = null;
 let cachedLeaderboardRows = [];
 let preferredSlotNumber = null;
 let occupiedSlotsSet = new Set();
@@ -2672,6 +2673,59 @@ function manageAutoSyncTimer() {
   }
 }
 
+// =========================================================
+// AUTO-LOGOUT: LIVE BOOKING CODE WATCHER (GOOGLE SHEET)
+// Checks every 15s & on tab focus; logs out if code changed/removed
+// =========================================================
+function stopBookingCodeWatcher() {
+  if (codeCheckIntervalId) {
+    clearInterval(codeCheckIntervalId);
+    codeCheckIntervalId = null;
+  }
+}
+
+function startBookingCodeWatcher() {
+  stopBookingCodeWatcher();
+  if (!verifiedBookingCode) return;
+  verifyActiveBookingCode();
+  codeCheckIntervalId = setInterval(() => {
+    if (verifiedBookingCode && document.visibilityState === "visible") {
+      verifyActiveBookingCode();
+    }
+  }, 15000);
+}
+
+async function verifyActiveBookingCode() {
+  if (!verifiedBookingCode || isCheckingCodeSession) return;
+  isCheckingCodeSession = true;
+  const activeCode = verifiedBookingCode.trim().toLowerCase();
+  try {
+    const rows = parseCSVRows(await fetchWithRetry(LOGIN_CODES_API_URL + "&_t=" + Date.now()));
+    const valid = new Set();
+    rows.forEach(r => r.slice(0, 3).forEach(c => {
+      const v = (c || "").trim().toLowerCase();
+      if (v && !["code", "booking code", "slot"].includes(v)) valid.add(v);
+    }));
+    // Only auto-logout if sheet returned valid rows and active code is missing
+    if (valid.size > 0 && !valid.has(activeCode)) {
+      lockPortal();
+      setAlert(loginAlert, "error", "⚠️ Booking Code changed or expired! Please login with the new code.");
+      playFeedback("error");
+      showToast("Booking code changed! Auto logged out.", "error", "🔒");
+    }
+  } catch (e) {
+    // Ignore temporary network errors to prevent accidental logout
+  } finally {
+    isCheckingCodeSession = false;
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && verifiedBookingCode) {
+    verifyActiveBookingCode();
+  }
+});
+
 function applyAppSettings() {
   document.documentElement.setAttribute("data-theme", appSettings.theme || "glacier");
   document.documentElement.setAttribute("data-compact", appSettings.compactMode ? "true" : "false");
@@ -2794,6 +2848,14 @@ function showScreen(name) {
   }
   if (name === "payment") loadPaymentQrFromSheet();
   requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+function updateStepChips(name) {
+  const c1 = $("stepChip1"), c2 = $("stepChip2"), c3 = $("stepChip3");
+  if (!c1 || !c2 || !c3) return;
+  c1.className = "step-chip " + (name === "details" ? "active" : "done");
+  c2.className = "step-chip " + (name === "payment" ? "active" : name === "booking" ? "done" : "");
+  c3.className = "step-chip " + (name === "booking" ? "active" : "");
 }
 
 // VIEW TOGGLES
@@ -3009,7 +3071,6 @@ function applyLanguage(lang) {
 
 // =========================================================
 // LEADERBOARD (GOOGLE SHEET CSV)
-// Columns: Rank, Player Name, Total Wins, Total Kills
 // =========================================================
 function renderLeaderboard(items) {
   const q = (lbSearchInput.value || "").trim().toLowerCase();
@@ -3260,9 +3321,11 @@ function unlockPortal(code) {
   if (appSettings.defaultTier) { tournamentTierSelect.value = appSettings.defaultTier; syncTierUI(); }
   restoreDraftForm(); checkSavedReceiptRecovery(); manageAutoSyncTimer();
   showScreen("details"); loadSlots(); loadPaymentQrFromSheet();
+  startBookingCodeWatcher();
 }
 
 function lockPortal() {
+  stopBookingCodeWatcher();
   verifiedBookingCode = ""; preferredSlotNumber = null;
   sessionStorage.removeItem("FG_verified_code"); localStorage.removeItem("FG_saved_code_persist");
   if (autoSyncIntervalId) { clearInterval(autoSyncIntervalId); autoSyncIntervalId = null; }
